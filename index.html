@@ -2518,7 +2518,11 @@ body {
         <button class="hot-tag" data-q="平方">平方vs线性</button>
         <button class="hot-tag" data-q="32次">32层全景</button>
         <button class="hot-tag" data-q="Softmax">Logits/温度</button>
-        <button class="hot-tag" data-q="RAG">RAG/双向</button>
+        <button class="hot-tag" data-q="RAG">RAG/调优</button>
+        <button class="hot-tag" data-q="低代码">低代码/Agent</button>
+        <button class="hot-tag" data-q="POC">三级承诺/会签</button>
+        <button class="hot-tag" data-q="GPU">GPU/报价</button>
+        <button class="hot-tag" data-q="5G专网">5G专网融合</button>
       </div>
       <div class="modal-body faq-list-body" id="faq-modal-list"></div>
     </div>
@@ -2550,6 +2554,8 @@ body {
         <button class="hot-tag" data-cat="单层积木">单层积木</button>
         <button class="hot-tag" data-cat="推理与输出">推理与输出</button>
         <button class="hot-tag" data-cat="优化与应用">优化与应用</button>
+        <button class="hot-tag" data-cat="RAG与数据">RAG与数据</button>
+        <button class="hot-tag" data-cat="产品与交付">产品与交付</button>
       </div>
       <div class="modal-body glossary-body" id="glossary-table-wrap"></div>
     </div>
@@ -2573,7 +2579,7 @@ body {
   </div>
 
   <script>
-window.__DEFAULT_PROGRESS__ = {"profile": {"learner_goal": "从底层原理出发，逐步掌握大模型机制、API/RAG、Agent 工具调用与个人 AI 系统实战。", "learning_method": "先看大白话精讲 → 跟着超小数字分步算 → 完成通关自测 → 随时查术语表与常见问题", "last_updated": "2026-12-12", "current_stage_id": "stage_1", "current_topic_id": "nn_basics"}, "stages": [{"id": "stage_1", "title": "第一阶段：大模型底层原理", "status": "in_progress", "topics": [{"id": "nn_basics", "title": "神经网络与模型训练基础", "status": "in_progress", "summary": "神经网络本质上是数学计算系统，不等同于人脑", "key_points": ["神经网络本质上是数学计算系统，不等同于人脑", "通过 Loss、反向传播与梯度下降迭代调整参数", "泛化能力 vs 过拟合的本质区别"]}, {"id": "token_embedding", "title": "Token、Embedding 和向量", "status": "pending", "summary": "Token 是处理文本的基本单位，不等于单个汉字", "key_points": ["Token 是处理文本的基本单位，不等于单个汉字", "Token ID 通过 Embedding 映射为高维向量", "同一词在不同上下文中会产生不同的隐藏状态"]}, {"id": "attention_qkv", "title": "Transformer 与 Attention (Q/K/V)", "status": "pending", "summary": "Q 查询、K 匹配、V 携带真正参与聚合的信息", "key_points": ["Q 查询、K 匹配、V 携带真正参与聚合的信息", "Score 可正可负，经 Softmax 后变为注意力权重", "Causal Attention 阻止当前位置访问未来 Token"]}, {"id": "multi_head_attention", "title": "多头注意力与 GQA", "status": "pending", "summary": "多个 Head 并行处理完整序列，各自拥有独立投影参数", "key_points": ["多个 Head 并行处理完整序列，各自拥有独立投影参数", "各 Head 输出拼接后经输出投影矩阵融合", "GQA 中多个 Query Head 共享一个 KV Head（如 32Q / 8KV）"]}, {"id": "kv_cache", "title": "KV Cache 与推理过程", "status": "pending", "summary": "Prefill 计算量随序列长度近似平方增长，Decode 复用了历史 K/V", "key_points": ["Prefill 计算量随序列长度近似平方增长，Decode 复用了历史 K/V", "KV Cache 显存公式：M = 2 × L × N × H_kv × D × B", "长上下文同时增加显存容量和显存带宽压力"]}, {"id": "lm_head_softmax", "title": "LM Head、Logits 和 Softmax", "status": "pending", "summary": "取最后位置的隐藏状态经 LM Head 映射到词表维度", "key_points": ["取最后位置的隐藏状态经 LM Head 映射到词表维度", "Logits 经 Softmax 转为概率分布", "解码策略不一定每次选概率最高的 Token"]}, {"id": "residual_connection", "title": "残差连接（Residual Connection）", "status": "pending", "summary": "保留原始隐藏状态信息：H_new = H + A", "key_points": ["保留原始隐藏状态信息：H_new = H + A", "为什么输入与输出必须保持相同张量形状", "为什么深层 Transformer 堆叠几十上百层仍能传递信息与梯度"]}, {"id": "layer_norm", "title": "层归一化（Layer Normalization）", "status": "pending", "summary": "稳定每一层的数值分布，防止激活值爆炸或消失", "key_points": ["稳定每一层的数值分布，防止激活值爆炸或消失", "LayerNorm 在特征维度（Hidden Size）上归一化", "现代大模型普遍采用 Pre-Norm 结构"]}, {"id": "ffn_mlp", "title": "前馈网络（FFN / MLP）", "status": "pending", "summary": "Attention 负责 Token 之间交换信息，FFN 负责每个 Token 内部的非线性加工", "key_points": ["Attention 负责 Token 之间交换信息，FFN 负责每个 Token 内部的非线性加工", "经典升维再降维（如 4096 → 11008 → 4096）", "非线性激活函数（如 SwiGLU / GELU）的意义"]}, {"id": "transformer_block", "title": "完整 Transformer Block 拼接", "status": "pending", "summary": "完整 Pre-Norm Block 的数据流与维度保持不变", "key_points": ["完整 Pre-Norm Block 的数据流与维度保持不变", "多层堆叠如何逐层提炼上下文表示"]}, {"id": "position_and_sampling", "title": "位置编码（RoPE）与采样策略", "status": "pending", "summary": "没有位置编码时 Attention 对词序不敏感", "key_points": ["没有位置编码时 Attention 对词序不敏感", "长上下文局限引出后续 RAG 的必要性", "Temperature 与 Top-p 如何控制输出随机性"]}, {"id": "inference_optimization", "title": "端到端推理流程与性能优化", "status": "pending", "summary": "完整推理链路串联", "key_points": ["完整推理链路串联", "量化（FP16 → INT8/INT4）对显存与精度的权衡", "Prompt Caching 本质上是对前缀 KV Cache 的复用"]}]}, {"id": "stage_2", "title": "第二阶段：API、RAG、向量数据库", "status": "pending", "topics": [{"id": "llm_api_basics", "title": "大模型 API 调用与结构化输出", "status": "pending", "summary": "System / User / Assistant 角色设计", "key_points": ["System / User / Assistant 角色设计", "JSON Schema 与输出稳定性"]}, {"id": "rag_embedding", "title": "文本切分、句向量与 RAG 检索", "status": "pending", "summary": "Chunking 切分策略", "key_points": ["Chunking 切分策略", "向量相似度检索与重排"]}]}, {"id": "stage_3", "title": "第三阶段：Agent、工具调用、工作流", "status": "pending", "topics": [{"id": "tool_calling", "title": "Function Calling 与工具编排", "status": "pending", "summary": "工具描述 Schema", "key_points": ["工具描述 Schema", "ReAct 思考-行动-观察循环"]}]}, {"id": "stage_4", "title": "第四阶段：AI 系统架构与工程实践", "status": "pending", "topics": [{"id": "ai_system_eval", "title": "评估、缓存、成本与稳定性设计", "status": "pending", "summary": "评估指标", "key_points": ["评估指标", "错误处理与降级策略"]}]}, {"id": "stage_5", "title": "第五阶段：个人 AI 系统实战", "status": "pending", "topics": [{"id": "obsidian_ai_os", "title": "Obsidian 个人 AI 知识操作系统", "status": "pending", "summary": "知识采集与整理自动化", "key_points": ["知识采集与整理自动化", "行动管理与个人知识问答"]}]}]};
+window.__DEFAULT_PROGRESS__ = {"profile": {"learner_goal": "从底层原理出发，逐步掌握大模型机制、API/RAG、Agent 工具调用与个人 AI 系统实战。", "learning_method": "先看大白话精讲 → 跟着超小数字分步算 → 完成通关自测 → 随时查术语表与常见问题", "last_updated": "2026-12-13", "current_stage_id": "stage_1", "current_topic_id": "nn_basics"}, "stages": [{"id": "stage_1", "title": "第一阶段：大模型底层原理", "status": "in_progress", "topics": [{"id": "nn_basics", "title": "神经网络与模型训练基础", "status": "in_progress", "summary": "神经网络本质上是数学计算系统，不等同于人脑", "key_points": ["神经网络本质上是数学计算系统，不等同于人脑", "通过 Loss、反向传播与梯度下降迭代调整参数", "泛化能力 vs 过拟合的本质区别"]}, {"id": "token_embedding", "title": "Token、Embedding 和向量", "status": "pending", "summary": "Token 是处理文本的基本单位，不等于单个汉字", "key_points": ["Token 是处理文本的基本单位，不等于单个汉字", "Token ID 通过 Embedding 映射为高维向量", "同一词在不同上下文中会产生不同的隐藏状态"]}, {"id": "attention_qkv", "title": "Transformer 与 Attention (Q/K/V)", "status": "pending", "summary": "Q 查询、K 匹配、V 携带真正参与聚合的信息", "key_points": ["Q 查询、K 匹配、V 携带真正参与聚合的信息", "Score 可正可负，经 Softmax 后变为注意力权重", "Causal Attention 阻止当前位置访问未来 Token"]}, {"id": "multi_head_attention", "title": "多头注意力与 GQA", "status": "pending", "summary": "多个 Head 并行处理完整序列，各自拥有独立投影参数", "key_points": ["多个 Head 并行处理完整序列，各自拥有独立投影参数", "各 Head 输出拼接后经输出投影矩阵融合", "GQA 中多个 Query Head 共享一个 KV Head（如 32Q / 8KV）"]}, {"id": "kv_cache", "title": "KV Cache 与推理过程", "status": "pending", "summary": "Prefill 计算量随序列长度近似平方增长，Decode 复用了历史 K/V", "key_points": ["Prefill 计算量随序列长度近似平方增长，Decode 复用了历史 K/V", "KV Cache 显存公式：M = 2 × L × N × H_kv × D × B", "长上下文同时增加显存容量和显存带宽压力"]}, {"id": "lm_head_softmax", "title": "LM Head、Logits 和 Softmax", "status": "pending", "summary": "取最后位置的隐藏状态经 LM Head 映射到词表维度", "key_points": ["取最后位置的隐藏状态经 LM Head 映射到词表维度", "Logits 经 Softmax 转为概率分布", "解码策略不一定每次选概率最高的 Token"]}, {"id": "residual_connection", "title": "残差连接（Residual Connection）", "status": "pending", "summary": "保留原始隐藏状态信息：H_new = H + A", "key_points": ["保留原始隐藏状态信息：H_new = H + A", "为什么输入与输出必须保持相同张量形状", "为什么深层 Transformer 堆叠几十上百层仍能传递信息与梯度"]}, {"id": "layer_norm", "title": "层归一化（Layer Normalization）", "status": "pending", "summary": "稳定每一层的数值分布，防止激活值爆炸或消失", "key_points": ["稳定每一层的数值分布，防止激活值爆炸或消失", "LayerNorm 在特征维度（Hidden Size）上归一化", "现代大模型普遍采用 Pre-Norm 结构"]}, {"id": "ffn_mlp", "title": "前馈网络（FFN / MLP）", "status": "pending", "summary": "Attention 负责 Token 之间交换信息，FFN 负责每个 Token 内部的非线性加工", "key_points": ["Attention 负责 Token 之间交换信息，FFN 负责每个 Token 内部的非线性加工", "经典升维再降维（如 4096 → 11008 → 4096）", "非线性激活函数（如 SwiGLU / GELU）的意义"]}, {"id": "transformer_block", "title": "完整 Transformer Block 拼接", "status": "pending", "summary": "完整 Pre-Norm Block 的数据流与维度保持不变", "key_points": ["完整 Pre-Norm Block 的数据流与维度保持不变", "多层堆叠如何逐层提炼上下文表示"]}, {"id": "position_and_sampling", "title": "位置编码（RoPE）与采样策略", "status": "pending", "summary": "没有位置编码时 Attention 对词序不敏感", "key_points": ["没有位置编码时 Attention 对词序不敏感", "长上下文局限引出后续 RAG 的必要性", "Temperature 与 Top-p 如何控制输出随机性"]}, {"id": "inference_optimization", "title": "端到端推理流程与性能优化", "status": "pending", "summary": "完整推理链路串联", "key_points": ["完整推理链路串联", "量化（FP16 → INT8/INT4）对显存与精度的权衡", "Prompt Caching 本质上是对前缀 KV Cache 的复用"]}]}, {"id": "stage_2", "title": "第二阶段：全栈部署、API 与 RAG 数据治理", "status": "pending", "topics": [{"id": "ai_stack_and_deploy", "title": "AI 全栈五层架构与三种网络部署", "status": "pending", "summary": "AI 全栈五层架构的职责与常见组件", "key_points": ["AI 全栈五层架构的职责与常见组件", "内网私有化 / 外网协同 / 混合搭建的选型条件", "如何把 5G 专网（政务/警务/医保/工业）优势嫁接到 AI 部署中"]}, {"id": "llm_api_basics", "title": "大模型 API 协议、多模型路由与结构化输出", "status": "pending", "summary": "OpenAI /v1 统一协议与 OneAPI 路由切换的意义", "key_points": ["OpenAI /v1 统一协议与 OneAPI 路由切换的意义", "System / User / Assistant 角色设计与 SSE 流式体验", "低 Temperature + JSON Schema 保障结构化输出"]}, {"id": "rag_embedding", "title": "RAG 知识库全链路与文档分块策略", "status": "pending", "summary": "RAG 五步链路：解析 → 分块 → 向量化 → 检索 → 生成", "key_points": ["RAG 五步链路：解析 → 分块 → 向量化 → 检索 → 生成", "Chunk 大小与 Overlap 重叠对语义完整度的影响", "引用溯源防幻觉与政务/政企最看重的权限隔离"]}, {"id": "rag_eval_data_gov", "title": "RAG 效果调优、评估指标与大数据治理", "status": "pending", "summary": "召回率、命中率与漏召回/误召回/答非所问的诊断逻辑", "key_points": ["召回率、命中率与漏召回/误召回/答非所问的诊断逻辑", "混合检索（向量+关键词）、Rerank 重排与 Query 改写", "打通人工智能与大数据两条线：高质量数据治理前置"]}]}, {"id": "stage_3", "title": "第三阶段：Vibe Coding 与 Agent 工作流", "status": "pending", "topics": [{"id": "vibe_coding_workflow", "title": "Vibe Coding 高效实现与工程化用法", "status": "pending", "summary": "自然语言驱动编码的适用边界与风险控制", "key_points": ["自然语言驱动编码的适用边界与风险控制", "规则文件 + 代码库上下文 + 分步审查回滚的工程化闭环", "用 Vibe Coding 快速做出产品管理提效工具与可演示原型"]}, {"id": "tool_calling", "title": "Agent 架构、工具调用与低代码平台边界", "status": "pending", "summary": "Agent 五大核心：规划、记忆、工具、执行、反思", "key_points": ["Agent 五大核心：规划、记忆、工具、执行、反思", "Function Calling 工具编排与人工复核（HITL）兜底", "低代码拖拽平台 vs 代码级 Agent 的交付边界"]}]}, {"id": "stage_4", "title": "第四阶段：AI 场景评估、成本报价与交付管控", "status": "pending", "topics": [{"id": "ai_scene_and_boundary", "title": "场景机会识别、能力边界与三级承诺管理", "status": "pending", "summary": "机会点四问：客户价值、数据可得、技术可行、可复制推广", "key_points": ["机会点四问：客户价值、数据可得、技术可行、可复制推广", "演示级 / POC 级 / 生产级三级效果承诺与验收边界", "五大典型翻车复盘：幻觉、数据不可用、集成难、算力不足、边界不清"]}, {"id": "ai_cost_and_pricing", "title": "GPU 算力、Token 成本估算与报价逻辑", "status": "pending", "summary": "结合显存与并发估算私有化 GPU 资源与成本", "key_points": ["结合显存与并发估算私有化 GPU 资源与成本", "云端 API 月度 Token 费用估算与 Prompt Caching 降本", "POC 与正式项目报价逻辑、交付边界与除外责任"]}, {"id": "ai_system_eval", "title": "异议应对、与交付会签及商机转化闭环", "status": "pending", "summary": "高频异议应答：数据安全、效果保障、为何选我们而非大厂", "key_points": ["高频异议应答：数据安全、效果保障、为何选我们而非大厂", "立项前与交付团队会签五要点：数据、集成、算力、工期、风险", "商机登记 → 可行性会签 → POC 立项 → 正式项目闭环"]}]}, {"id": "stage_5", "title": "第五阶段：个人提效与「5G专网+AI」实战", "status": "pending", "topics": [{"id": "obsidian_ai_os", "title": "个人 AI 知识系统与「5G专网+数智安」融合实战", "status": "pending", "summary": "对内提效：Obsidian 知识库 + 规则体系 + 自动化报告/工具生成", "key_points": ["对内提效：Obsidian 知识库 + 规则体系 + 自动化报告/工具生成", "对外拓展：5G 专网（安全通道）+ 私有化/混合部署 + 行业知识库融合思路", "从“项目驱动”走向“产品驱动”的可复制方法论"]}]}]};
 
 // -------- 纯单文件离线运行适配层（替代本地服务器接口，使用浏览器 localStorage 保存进度） --------
 (function () {
@@ -3021,7 +3027,121 @@ window.__DEFAULT_PROGRESS__ = {"profile": {"learner_goal": "从底层原理出�
       aliases: ["Agent", "智能体", "Function Calling", "工具调用", "JSON", "工作流"],
       plain: "让大模型不只聊天，而是按规范输出结构化指令（如 JSON）去查库、读写文件、执行多步任务。",
       analogy: "给大脑装上手脚：用低 Temperature 稳定输出工具指令，循环“思考 → 调用 → 观察结果”。",
-      topicId: "lm_head_softmax",
+      topicId: "tool_calling",
+    },
+
+    // 七、FDE 实战：全栈部署、RAG 调优与方案交付
+    {
+      term: "FDE（Forward Deployed Engineer，前线部署工程师）",
+      category: "产品与交付",
+      aliases: ["FDE", "前线部署", "解决方案班", "交付班"],
+      plain: "深入客户业务现场、把 AI 技术真正拆解转化为可落地业务方案并打通交付的复合角色。",
+      analogy: "连接“技术实验室”和“政企真实业务现场”的桥梁，既懂 AI 边界又懂客户痛点。",
+      topicId: "ai_stack_and_deploy",
+    },
+    {
+      term: "AI 全栈五层架构",
+      category: "产品与交付",
+      aliases: ["五层架构", "基础设施层", "平台层", "模型层", "数据层", "应用层"],
+      plain: "从底到顶依次为：基础设施层（算力+网络）→ 平台层 → 模型层 → 数据层 → 应用层。",
+      analogy: "盖 5 层大楼：大模型只是第 3 层，没有底层的算力专网和第 4 层数据治理根本住不进去。",
+      topicId: "ai_stack_and_deploy",
+    },
+    {
+      term: "内网私有化 / 外网协同 / 混合部署",
+      category: "产品与交付",
+      aliases: ["私有化", "混合部署", "外网协同", "内网", "安全合规"],
+      plain: "企业落地 AI 的三种网络部署形态：全留内网最安全、全调云端最省事、敏感留内+通用走云最均衡。",
+      analogy: "自己在家买发电机（私有化） vs 买国家电网按度付费（云 API） vs 重要设备配UPS其余用电（混合）。",
+      topicId: "ai_stack_and_deploy",
+    },
+    {
+      term: "OpenAI /v1 兼容协议 & OneAPI",
+      category: "RAG与数据",
+      aliases: ["OpenAI协议", "/v1", "OneAPI", "New API", "多模型路由", "base_url"],
+      plain: "全行业通用的大模型接口标准；OneAPI 是在业务和模型之间做分流、容灾和额度管控的统一网关。",
+      analogy: "统一国标三孔插座（/v1）+ 智能配电箱（OneAPI），换国产或私有模型时业务代码一行不改。",
+      topicId: "llm_api_basics",
+    },
+    {
+      term: "SSE（Server-Sent Events，流式输出）",
+      category: "RAG与数据",
+      aliases: ["SSE", "流式输出", "打字机", "TTFT", "首字延迟"],
+      plain: "让服务器每 Decode 出一个新字就实时推给前端显示的技术，大幅降低用户等待感。",
+      analogy: "不用干等厨师炒完 10 道菜一起端（白屏 12 秒），炒好第一口立刻上桌（0.8 秒出首字）。",
+      topicId: "llm_api_basics",
+    },
+    {
+      term: "Chunking & Overlap（文档分块与重叠）",
+      category: "RAG与数据",
+      aliases: ["Chunk", "Chunking", "分块", "切分", "Overlap", "重叠"],
+      plain: "把长文档切成 300~800 字短段落入库，相邻两块保留 10%~20% 重叠区防止句子从中间切碎。",
+      analogy: "把厚书撕成一页页带上下句衔接的索引卡片，方便按段精准查找。",
+      topicId: "rag_embedding",
+    },
+    {
+      term: "Hybrid Search（混合检索：向量 + BM25）",
+      category: "RAG与数据",
+      aliases: ["混合检索", "BM25", "关键词检索", "漏召回"],
+      plain: "把“懂语义的向量检索”和“认精确编号的关键词检索”结合起来，双向兜底大幅降低漏召回。",
+      analogy: "既按意思找书，又按书号精确查目录——专治政企文档里各种文号和专业缩写搜不到的问题。",
+      topicId: "rag_eval_data_gov",
+    },
+    {
+      term: "Rerank（精排重排模型）",
+      category: "RAG与数据",
+      aliases: ["Rerank", "重排", "精排", "Top20", "Top5"],
+      plain: "先快速粗捞 20 条候选段落，再用更精细的打分模型逐条精读重排，把最切题的前 3~5 条顶上去。",
+      analogy: "招聘先海选简历挑 20 份（粗排），再由资深面试官逐份精看挑出前 5 人（Rerank）。",
+      topicId: "rag_eval_data_gov",
+    },
+    {
+      term: "Recall & Hit Rate（召回率与命中率）",
+      category: "RAG与数据",
+      aliases: ["召回率", "命中率", "Recall", "评估集", "误召回"],
+      plain: "用 50~100 道真实业务测试题量化知识库效果：正确答案所在段落有没有成功被搜进前 K 条。",
+      analogy: "知识库的体检报告：先看搜没搜出来（召回率），再看搜出来后答没答对（准确率）。",
+      topicId: "rag_eval_data_gov",
+    },
+    {
+      term: "Hallucination & Citation（幻觉与引用溯源）",
+      category: "RAG与数据",
+      aliases: ["幻觉", "胡说八道", "引用溯源", "出处", "拒答"],
+      plain: "幻觉是模型一本正经地编造事实；通过 RAG 强制每条结论标注原文出处+没查到就拒答来治本。",
+      analogy: "不许凭记忆瞎猜，必须翻开参考书回答并写明“见第 12 页第 3 段”，方便人工秒核验。",
+      topicId: "rag_embedding",
+    },
+    {
+      term: "Vibe Coding（自然语言驱动编程）",
+      category: "产品与交付",
+      aliases: ["Vibe Coding", "自然语言编程", "Cursor", "Antigravity", "规则文件"],
+      plain: "人负责定需求、写规则边界与验收，AI 负责写代码与自检的高效协同开发方式。",
+      analogy: "你当总建筑师画蓝图定标准，AI 当施工队小步盖楼——零代码也能做出互动 Demo 和提效工具。",
+      topicId: "vibe_coding_workflow",
+    },
+    {
+      term: "ReAct & Plan-and-Execute（智能体规划模式）",
+      category: "产品与交付",
+      aliases: ["ReAct", "Plan-and-Execute", "规划", "反思", "LangGraph"],
+      plain: "ReAct 是边想边调工具看结果再走下一步；Plan-and-Execute 是先列完整步骤清单再逐项执行。",
+      analogy: "边走边看导航（ReAct） vs 出门前先画好全天完整行程表再逐项打卡（Plan-and-Execute）。",
+      topicId: "tool_calling",
+    },
+    {
+      term: "HITL（Human-in-the-Loop，人工复核节点）",
+      category: "产品与交付",
+      aliases: ["HITL", "人工复核", "人机协同", "确认闸门"],
+      plain: "在 Agent 执行关键外部操作（发通知、改数据库、下工单）前停下来等待人类点击确认的安全机制。",
+      analogy: "自动驾驶提醒接管或财务大额转账前的“人工复核签字”，是政企 AI 上线的安全底线。",
+      topicId: "tool_calling",
+    },
+    {
+      term: "演示级 / POC 级 / 生产级（三级承诺口径）",
+      category: "产品与交付",
+      aliases: ["POC", "演示级", "生产级", "三级承诺", "验收口径", "会签"],
+      plain: "区分样板展示（Demo）、小样本真实数据验证（POC）和全量安全稳定上线（生产级）的阶梯验收标准。",
+      analogy: "样板间参观（Demo） → 试住一周测水电（POC） → 正式精装交房带物业维保（生产级）。",
+      topicId: "ai_scene_and_boundary",
     },
   ];
 })();
@@ -3333,6 +3453,118 @@ window.__DEFAULT_PROGRESS__ = {"profile": {"learner_goal": "从底层原理出�
           <li><strong>⑤～⑦ 下半场（词内消化）</strong>：复印 <code>H₁</code> → <code>LayerNorm 稳压</code> → <code>FFN 升维再降维算补丁 F</code> → <code>残差相加 H_out = H₁ + F</code>。</li>
         </ul>
         <p>入口是 <code>[16, 4096]</code>，出口还是 <code>[16, 4096]</code>，就像标准接口的乐高积木，咔哒一声无缝叠 32 层！</p>
+      `,
+    },
+    {
+      id: "faq_fde_three_deploy",
+      topicId: "ai_stack_and_deploy",
+      category: "全栈与部署",
+      keywords: ["内网私有化", "外网协同", "混合部署", "5G专网", "五层架构", "数据安全"],
+      question: "政企客户做 AI 时，「内网私有化 / 外网协同 / 混合部署」三种形态到底怎么选？",
+      tldr: "核心数据绝对不出门选「内网私有化」（可叠加 5G 行业专网移动安全接入）；非涉密试水选「外网 API」；敏感留内+通用走云选「混合搭建」性价比最高。",
+      detail: `
+        <ul>
+          <li><strong>内网私有化</strong>：算力、模型、知识库全在客户机房/专网内，最安全，适合政务、警务、医保、核心制造，但需一次性算力预算。</li>
+          <li><strong>外网协同</strong>：直接调云端 API，零硬件、上线最快，适合公开资料问答和初期快速验证。</li>
+          <li><strong>混合搭建</strong>：敏感文档与小模型留在内网，非敏推理或脱敏后通过安全专线调用云端大模型，兼顾合规与成本。</li>
+        </ul>
+      `,
+    },
+    {
+      id: "faq_fde_rag_tune",
+      topicId: "rag_eval_data_gov",
+      category: "RAG与数据治理",
+      keywords: ["RAG", "漏召回", "误召回", "混合检索", "Rerank", "重排", "大数据", "数据治理"],
+      question: "知识库 Demo 演示挺好，一给业务人员用就“搜不到”或“答非所问”，病根和解法是什么？",
+      tldr: "先用 100 道测试题拆出是「没搜出来（漏召回）」还是「文档脏乱冲突」：搜不到上「混合检索+Rerank 重排」，答错靠「源头大数据清洗与旧文归档」。",
+      detail: `
+        <ul>
+          <li><strong>治漏召回</strong>：纯向量搜不懂文号/编码/专有名词，加上传统关键词检索（BM25）组成<strong>混合检索</strong>粗捞 20 条，再用 <strong>Rerank 模型精排</strong>挑前 5 条。</li>
+          <li><strong>治误召回与答非所问</strong>：把库里冲突的过期旧制度归档屏蔽、修复 PDF 跨页表格乱码，并按提问人身份在检索前硬过滤权限。</li>
+          <li><strong>核心结论</strong>：生产级 RAG 的 70% 成败在于<strong>大数据治理</strong>，绝不是盲目换更大的模型就能解决！</li>
+        </ul>
+      `,
+    },
+    {
+      id: "faq_fde_vibe_coding",
+      topicId: "vibe_coding_workflow",
+      category: "Vibe Coding",
+      keywords: ["Vibe Coding", "零代码", "Cursor", "Antigravity", "规则文件", "写崩", "回滚"],
+      question: "零代码基础用 Vibe Coding 让 AI 写工具，怎么避免“越改越乱、改坏旧功能”？",
+      tldr: "守住四条工程习惯：定好规则文件、每次只拆 1~2 个小功能、每步实测验收、随时留版本可回滚。",
+      detail: `
+        <ol>
+          <li><strong>先定规则边界</strong>：把口径、风格、哪些数据不能动写清楚；</li>
+          <li><strong>小步快跑</strong>：绝不一次提 10 个大需求，每轮只加 1 个清晰模块；</li>
+          <li><strong>边做边测</strong>：每步改完立刻检查语法与界面；</li>
+          <li><strong>分清战场</strong>：非常适合做互动 Demo、成本速算器、周报核对工具；高并发核心生产交易系统仍应交专业交付团队。</li>
+        </ol>
+      `,
+    },
+    {
+      id: "faq_fde_lowcode_vs_code",
+      topicId: "tool_calling",
+      category: "Agent与工作流",
+      keywords: ["低代码", "Dify", "Coze", "LangGraph", "Agent", "真实交付", "HITL", "人工复核"],
+      question: "为什么低代码拖拽平台（如 Coze / Dify）做 Demo 很快，却常常撑不起复杂政企真实交付？",
+      tldr: "低代码极适合前期 Demo 验证，但复杂生产系统面临“分支变蜘蛛网、缺精细鉴权审计、难做异常回滚和版本协作”四大瓶颈；且关键写入动作必须加人工复核（HITL）。",
+      detail: `
+        <p>选型口诀：<strong>“Demo 抢速度用低代码，复杂生产交付上代码级状态图（如 LangGraph）”</strong>。</p>
+        <p>此外，Agent 多步串联存在概率复利陷阱（单步 90% 连跑 5 步只剩 59%），所以能用确定性程序做的步骤绝不让大模型猜，涉及发消息、改台账、下工单的动作必须在关键节点设<strong>人工复核确认（HITL）</strong>。</p>
+      `,
+    },
+    {
+      id: "faq_fde_three_levels",
+      topicId: "ai_scene_and_boundary",
+      category: "方案与交付",
+      keywords: ["演示级", "POC", "生产级", "承诺", "验收", "我要一个大模型", "翻车", "四问"],
+      question: "客户张口说“我要一个大模型”并要求 100% 准确，怎么定边界才不会交付翻车？",
+      tldr: "先用「机会点四问」拆成具体小场景（数据可得性一票否决），再把效果承诺严格分成「演示级 / POC 级 / 生产级」，把丑话说在前面。",
+      detail: `
+        <ul>
+          <li><strong>演示级 Demo</strong>：仅用精选样例跑通交互形态，不承诺开放提问准确率；</li>
+          <li><strong>POC 验证级</strong>：拿客户真实 100 题样本跑 2~4 周，达约定召回率/准确率线再转正；</li>
+          <li><strong>生产上线级</strong>：必须包含权限隔离、原文溯源、并发压测、日志审计与运维 SLA，周期和预算远高于 Demo。</li>
+        </ul>
+      `,
+    },
+    {
+      id: "faq_fde_gpu_vs_token",
+      topicId: "ai_cost_and_pricing",
+      category: "方案与交付",
+      keywords: ["GPU", "算力", "Token", "报价", "成本", "买卡", "API", "显存"],
+      question: "给客户做预算时，私有化买 GPU 卡和调云端 Token API 怎么快速算清账？",
+      tldr: "私有化显存 ≈ (模型权重 + 峰值并发×单路KV Cache) × 1.2；云端月费 = 日均次数×30×单次Token×单价。完整报价绝不能漏算「数据清洗实施费」和「持续运维费」！",
+      detail: `
+        <p>很多新手算私有化只算模型权重，忘了 20~50 人同时并发时的 KV Cache 显存开销；而在中小调用量下，非涉密场景调云端 API 一年费用往往远低于买高端 GPU 服务器。</p>
+        <p>无论哪种部署，完整项目报价都由<strong>算力/Token + 软件平台 + 数据清洗与系统集成实施 + 持续运维调优</strong>四块构成，缺一块就容易交付亏本。</p>
+      `,
+    },
+    {
+      id: "faq_fde_signoff_five",
+      topicId: "ai_system_eval",
+      category: "方案与交付",
+      keywords: ["会签", "交付", "五要点", "大厂", "竞争", "异议", "商机转化"],
+      question: "AI 项目立项签约前，和交付团队会签必问哪 5 个问题？客户问“为什么不选大厂”怎么答？",
+      tldr: "会签五要点死盯「数据、集成接口、算力内网、工期里程碑、风险与除外责任」；对比大厂不拼通用跑分，打运营商「5G专网安全 + 私有化 + 深集成 + 属地贴身服务」护城河。",
+      detail: `
+        <p><strong>交付会签五要点</strong>：① 数据谁给、电子化率多少；② 老旧 OA/ERP 开放接口吗、谁出接口费；③ 客户机房算力电冷与离线镜像环境；④ 留足数据清洗和联调工期；⑤ 客户原因延期的除外责任。</p>
+        <p><strong>应对大厂竞争</strong>：大厂强在通用公网模型，但不愿啃客户内网安全合规和老旧业务系统集成的脏活累活；把战场拉回安全承载、本地部署和属地服务，胜算最高。</p>
+      `,
+    },
+    {
+      id: "faq_fde_5g_plus_ai",
+      topicId: "obsidian_ai_os",
+      category: "行业融合实战",
+      keywords: ["5G专网", "数智安", "融合", "政务", "警务", "医保", "工业互联网", "产品化"],
+      question: "作为 5G 专网与数智安产品管理者，5G 专网怎么和人工智能、大数据结合出差异化优势？",
+      tldr: "用 5G 行业专网解决外勤/车间移动终端的“安全合规回传”，叠加内网私有化轻量模型 + 大数据清洗治理 + 权限隔离行业知识库 RAG，打通纯模型厂做不到的闭环。",
+      detail: `
+        <ul>
+          <li><strong>政务/警务/医保</strong>：5G 行业专网保障移动终端数据不出内网 + 内网私有化小模型 + 严格权限隔离的政策/案卷溯源问答；</li>
+          <li><strong>工业互联网</strong>：5G 专网低时延采集设备数据 + 工业大数据清洗治理 + 设备故障维修知识库与带人工复核的工单 Agent；</li>
+          <li><strong>口径提醒</strong>：对外打包协同拓展，对内经营按规范分别核算、清晰沉淀标杆并复制到全省！</li>
+        </ul>
       `,
     },
   ];
@@ -3762,6 +3994,447 @@ window.__DEFAULT_PROGRESS__ = {"profile": {"learner_goal": "从底层原理出�
       `,
     },
   };
+})();
+
+// AI 底层原理与 FDE 实战单机精讲教程 - 第二至五阶段 10 节精讲指南
+// 融合运营商 FDE 培训（公共课 + 解决方案班 + 交付班精华），面向产品经理、业务统筹者与零基础 AI 学习者。
+
+(function () {
+  window.LESSON_GUIDES = window.LESSON_GUIDES || {};
+
+  Object.assign(window.LESSON_GUIDES, {
+    // ---------------- 第二阶段：全栈部署、API 与 RAG 数据治理 ----------------
+
+    // 13. AI 全栈五层架构与三种网络部署
+    ai_stack_and_deploy: {
+      l2Goal: "能一眼画清 AI 系统从底层机房到上层界面的「五层结构」，掌握内网私有化 / 外网协同 / 混合部署的选型判据，并理解安全专网在 AI 落地中的独特承载优势。",
+      prevNext: {
+        where: "【第二阶段开篇 · 从“单颗大脑”升级到“完整企业 AI 系统”】第一阶段懂了单个大模型怎么算；但政企客户买单的绝不是孤零零的模型文件，而是一整套安全、合规、接进业务的五层系统。",
+        next: "看清全栈五层与网络边界之后，下一节我们拆开「模型层 ↔ 应用层」的唯一标准桥梁：OpenAI /v1 API 协议与多模型路由！"
+      },
+      explainHtml: `
+        <p>客户常说“我要部署一个大模型”，但落到工程上，完整 AI 系统像一栋 <strong>5 层大楼</strong>，缺哪一层都用不起来：</p>
+        <div class="pipeline-mini">
+          <div class="pipe-step pipe-green"><strong>第 5 层 · 应用层</strong>：客户真正看见的问答界面、办公插件、Agent 工作流、业务系统（OA/ERP/MES）集成</div>
+          <div class="pipe-arrow">↕</div>
+          <div class="pipe-step pipe-purple"><strong>第 4 层 · 数据层</strong>：企业文档、数据库、知识库向量库、权限隔离与数据清洗治理（<strong>决定 70% 成败</strong>）</div>
+          <div class="pipe-arrow">↕</div>
+          <div class="pipe-step pipe-blue"><strong>第 3 层 · 模型层</strong>：通用/行业大模型（如 DeepSeek / Qwen / 元景）、Embedding 检索模型、Rerank 重排模型</div>
+          <div class="pipe-arrow">↕</div>
+          <div class="pipe-step"><strong>第 2 层 · 平台层</strong>：模型推理引擎（vLLM/Ollama）、API 路由网关（OneAPI）、RAG/Agent 编排与日志审计</div>
+          <div class="pipe-arrow">↕</div>
+          <div class="pipe-step"><strong>第 1 层 · 基础设施层</strong>：GPU 算力卡（国产/英伟达）、服务器、存储与 <strong>安全承载网络（专网/内网防火墙）</strong></div>
+        </div>
+        <p>在网络侧，政企客户只有 <strong>3 种经典部署形态</strong>：</p>
+        <div class="concept-grid">
+          <div class="concept-card">
+            <div class="concept-tag">1. 内网私有化（数据绝对不出门）</div>
+            <p>GPU 算力、模型、知识库全放客户机房或专属私网内，断绝外网。<strong>适用</strong>：政务、警务、医保、央国企核心数据。代价是前期买卡投入高。</p>
+          </div>
+          <div class="concept-card">
+            <div class="concept-tag">2. 外网协同（云端 API 按量付费）</div>
+            <p>直接调公有云大模型 API，零硬件投入、上线最快、模型永远最新。<strong>适用</strong>：非涉密公开知识、初期低成本试水。</p>
+          </div>
+          <div class="concept-card">
+            <div class="concept-tag">3. 混合搭建（敏感留内、通用走云）</div>
+            <p>核心敏感数据与小模型留内网/边缘，非敏推理或脱敏后通过安全专线/专网调云端大模型。<strong>性价比最高</strong>，是政企过渡主流！</p>
+          </div>
+        </div>
+        <div class="callout-tip">
+          <strong>📡 网络技术与 5G 专网的天然优势</strong><br/>
+          纯互联网大厂只卖模型和云 API，但政务、警务、医保、工业现场最大的痛点是<strong>“终端分散在外面、数据又绝对不能走公网”</strong>。用 <strong>5G 行业专网（安全隔离回传）+ 边缘/内网私有化模型</strong>，正好把网络壁垒和 AI 落地拧在一起！
+        </div>
+      `,
+      bridgeHtml: `
+        <p>右边我们做了一个<strong>「政企部署形态决策模拟器」</strong>，用 3 个核心指标（数据涉密等级、预算规模、并发人数）帮你一步步推演出该选哪一层配置和哪种网络部署：</p>
+        <ul class="bridge-list">
+          <li><strong>第 1 步（看五层分工）</strong>：确认业务痛点到底落在哪一层，避免把“数据层没清洗”错当成“模型不够聪明”。</li>
+          <li><strong>第 2 步（网络边界判定）</strong>：改一改上方的「涉密等级（1~5）」和「硬件预算」，实时看系统自动推荐内网私有化、混合搭建还是云端 API！</li>
+          <li><strong>第 3 步（专网与算力拓扑落地）</strong>：生成从终端 → 安全网络 → 平台模型 → 业务界面的完整路径检查单。</li>
+        </ul>
+      `,
+    },
+
+    // 14. 大模型 API 协议、多模型路由与结构化输出
+    llm_api_basics: {
+      l2Goal: "看懂 OpenAI 兼容协议（base_url /v1 + api_key + model）为何是行业“通用插座”，懂 OneAPI 多模型路由、SSE 流式输出与低 Temperature 锁死 JSON 的工程价值。",
+      prevNext: {
+        where: "【第二阶段第 2 站 · 应用层怎么跟模型层“说话”？】上节搭好了五层架构；不管底层换 DeepSeek、Qwen、元景还是本地 Ollama，上层应用怎么做到“换模型不改代码”？",
+        next: "会调用模型后，大模型还是不认识客户自己的私有文档——下一节正式进入企业落地最高频的 RAG 知识库全链路！"
+      },
+      explainHtml: `
+        <p>早年每家大模型的接口格式各写各的，换一个模型就要把业务系统重写一遍。现在全行业已经事实统一到了一套“万能电源插座”——<strong>OpenAI 兼容协议（<code>/v1/chat/completions</code>）</strong>：</p>
+        <div class="concept-grid">
+          <div class="concept-card">
+            <div class="concept-tag">1. 三要素就能连通任何模型</div>
+            <p>只需配 3 个参数：<code>base_url</code>（带 <code>/v1</code> 的地址）、<code>api_key</code>（门禁卡）、<code>model</code>（模型名）。无论接公有云 API、运营商元景还是内网 vLLM/Ollama，上层代码一行不改！</p>
+          </div>
+          <div class="concept-card">
+            <div class="concept-tag">2. OneAPI / New API（多模型路由器）</div>
+            <p>在企业和模型之间加一层“总闸路由器”：简单分类路由给便宜小模型，复杂分析路由给旗舰大模型，主线路挂了自动切备用线路，还能统一按部门统计 Token 账单！</p>
+          </div>
+          <div class="concept-card">
+            <div class="concept-tag">3. 三种消息角色 + SSE 流式输出</div>
+            <p>发请求时必须分清 <code>System</code>（定人设与铁律）、<code>User</code>（用户提问）、<code>Assistant</code>（历史回复）；开启 <strong>SSE 流式输出</strong>，模型每 Decode 出 1 个字就立刻推送到屏幕，告别漫长白屏等待。</p>
+          </div>
+          <div class="concept-card">
+            <div class="concept-tag">4. 结构化输出（JSON Schema）</div>
+            <p>业务系统（如 OA/台账）看不懂散文，只认严格 JSON。配合 <strong>低 Temperature（0~0.2）+ JSON Schema 约束</strong>，就能让模型稳稳吐出固定字段给下游数据库直接入库！</p>
+          </div>
+        </div>
+        <div class="callout-warn">
+          <strong>⚠️ 产品评审避坑提醒</strong><br/>
+          以后验收交付方案时，一定要问一句：<strong>“是否基于标准 OpenAI 协议 + 统一模型路由网关接入？”</strong> 如果交付方把某一家闭源模型硬编码写死在业务里，未来模型降价或国产替代时，客户会被彻底锁死！
+        </div>
+      `,
+      bridgeHtml: `
+        <p>右边我们用 3 步直观拆解一次真实企业 API 调用，并顺手算清「多模型智能路由」能省多少钱：</p>
+        <ul class="bridge-list">
+          <li><strong>主角参数</strong>：总请求量 <code>10000 次/月</code>、简单任务占比 <code>70%</code>、大模型单价 <code>10 元/百万 Token</code>、小模型单价 <code>1 元/百万 Token</code>。</li>
+          <li><strong>第 1 步（透视标准请求包）</strong>：零代码看清一次 <code>/v1/chat/completions</code> 里 System/User/Temperature/Stream 四个关键开关。</li>
+          <li><strong>第 2 步（SSE 首字延迟体感）</strong>：直观对比「关闭流式（干等 12 秒）」vs「开启 SSE 流式（0.8 秒出首字）」。</li>
+          <li><strong>第 3 步（OneAPI 分流省钱账）</strong>：改一改「简单任务占比」，实时看多模型路由每月直接省掉多少 Token 预算！</li>
+        </ul>
+      `,
+    },
+
+    // 15. RAG 知识库全链路与文档分块策略
+    rag_embedding: {
+      l2Goal: "彻底掌握 RAG 五步全链路（解析→分块→向量化→检索→生成），懂 Chunk 大小与 Overlap 重叠的权衡，并牢记政企落地的两大命门：引用溯源防幻觉 + 文档权限隔离。",
+      prevNext: {
+        where: "【第二阶段第 3 站 · 让大模型“开卷查内部资料”】上节打通了模型 API；现在要把几千份 PDF、Word、制度文件和个人 Obsidian 笔记喂给模型，怎么才能既不爆上下文又查得准？",
+        next: "搭出能问答的 RAG 只是 60 分；真实项目里常出现“明明文档里有却查不到”——下一节我们专门拆解 RAG 调优与大数据治理！"
+      },
+      explainHtml: `
+        <p><strong>RAG（检索增强生成）</strong>是目前政企 AI 落地率最高、风险最可控的形态。它把“读文档”和“回答问题”拆成<strong>离线建库 + 在线问答</strong>两阶段，一共 5 个核心环节：</p>
+        <ol class="step-prose-list">
+          <li><strong>① 文档解析与清洗</strong>：把 Word、PDF、扫描件、Excel 表格剥离出干净文本。<strong>注意：PDF 里的跨页表格、页眉页脚、扫描图片最容易解析乱码，是 RAG 翻车第一大杀手！</strong></li>
+          <li><strong>② 分块（Chunking）与重叠（Overlap）</strong>：把长文档切成一块块约 300~800 字的短片段，并在相邻两块之间留 <strong>10%~20% 的重叠区（Overlap）</strong>，防止一句话正好从中间被剪断丢失主语。</li>
+          <li><strong>③ 向量化入库（双向 Embedding 模型）</strong>：用专门的检索 Embedding 模型（双向互看整段意思），把每一块转成向量存入向量数据库，同时打上<strong>部门/密级权限标签</strong>！</li>
+          <li><strong>④ 在线相似度检索（带权限过滤！）</strong>：用户提问时，先把问题转向量，<strong>先按提问人身份过滤有权看的文档</strong>，再挑出最相似的 Top-K（如 3~5 块）。</li>
+          <li><strong>⑤ Prompt 拼装 + 强制引用溯源</strong>：把捞出的 5 块资料塞进上下文，要求大模型<strong>“只依据上述资料回答，每条结论必须标注出处文件名与页码；资料里没写就直说不知道”</strong>！</li>
+        </ol>
+        <div class="callout-warn">
+          <strong>🔐 政企落地红线：权限边界必须在“检索前”拦截！</strong><br/>
+          千万不能让模型把全公司的薪资/密级文件全检索出来，再靠提示词叮嘱它“别告诉普通员工”！必须在向量数据库检索阶段，先用元数据过滤（Metadata Filter）把无权访问的文档彻底屏蔽。
+        </div>
+      `,
+      bridgeHtml: `
+        <p>右边用 3 步让你亲手调一调文档分块参数，直观感受 RAG 怎么工作：</p>
+        <ul class="bridge-list">
+          <li><strong>主角参数</strong>：一份 <code>2400 字</code> 的制度文件，调整「单块字数 Chunk Size（默认 500）」和「重叠字数 Overlap（默认 100）」，以及召回条数 <code>Top-K</code>。</li>
+          <li><strong>第 1 步（切块计算）</strong>：实时算出这份文档被切成多少个 Chunk，体验块切太小（丢失背景）vs 切太大（塞满噪音）的平衡。</li>
+          <li><strong>第 2 步（权限过滤 + 相似度排序）</strong>：亲眼看检索阶段如何先把“无权限机密块”直接踢出，再按余弦相似度挑出 Top-K。</li>
+          <li><strong>第 3 步（Prompt 拼装与 Token 账）</strong>：看捞出的 Top-K 块占了多少上下文 Token，以及如何强制带出<code>[来源: 文件名 P.3]</code>实现可溯源！</li>
+        </ul>
+      `,
+    },
+
+    // 16. RAG 效果调优、评估指标与大数据治理
+    rag_eval_data_gov: {
+      l2Goal: "看懂召回率/命中率等核心评估指标，能一眼诊断「漏召回 / 误召回 / 答非所问」三类故障，并建立“AI 落地 70% 成败取决于大数据质量治理”的跨线统筹视角。",
+      prevNext: {
+        where: "【第二阶段压轴 · 从“能演示 60 分”到“敢上线 90 分”】很多知识库 Demo 演示惊艳，一给业务人员用就骂“答非所问”。症结在哪？怎么系统调优？",
+        next: "搞定「知识检索（RAG）」后，下一阶段进入「让 AI 动手干活」：Vibe Coding 高效造工具与 Agent 智能体工作流！"
+      },
+      explainHtml: `
+        <p>不要靠“感觉还行”去验收知识库！FDE 交付班最值钱的一套方法论，就是用<strong>量化诊断 + 三板斧调优</strong>把知识库从玩具变成生产系统：</p>
+        <div class="concept-grid">
+          <div class="concept-card">
+            <div class="concept-tag">1. 两大核心体检指标</div>
+            <p>提前准备 50~100 道真实业务测试题（评估集）：<br/>• <strong>召回率（Recall）</strong>：正确答案所在的段落，有没有被成功捞进 Top-K？<br/>• <strong>答案准确率</strong>：捞对了资料后，大模型有没有如实答对、不编造？</p>
+          </div>
+          <div class="concept-card">
+            <div class="concept-tag">2. 三大经典翻车病根</div>
+            <p>• <strong>漏召回</strong>：资料里有，但没搜出来（常因切块切碎、专业缩写匹配不上）；<br/>• <strong>误召回</strong>：搜出来一堆长得像但不相干的过期旧文；<br/>• <strong>答非所问</strong>：搜对了但文档写得混乱/有冲突，模型看懵了。</p>
+          </div>
+        </div>
+        <p>治好知识库顽疾的 <strong>工程调优三板斧</strong>：</p>
+        <ol class="step-prose-list">
+          <li><strong>混合检索（向量 + 关键词 BM25）</strong>：纯向量搜语义强，但搜<strong>“文件编号、专有名词、精准型号（如 5G UPF 资费文号）”</strong>经常抓瞎！把向量检索和传统关键词检索结合，命中率立刻暴涨！</li>
+          <li><strong>Rerank 精排（先粗捞 20 条，再精挑 5 条）</strong>：第一轮快速捞出 20 条候选，再用更细致的 <strong>Rerank 重排模型</strong>逐条精读打分，把真正最切题的 3~5 条顶到最前面。</li>
+          <li><strong>Query 改写 + 源头数据治理</strong>：把用户口语化提问自动补全主语/改写多路检索；更重要的是——<strong>上线前先把冲突的旧制度、乱码扫描件、重复草稿清理干净！</strong></li>
+        </ol>
+        <div class="callout-tip">
+          <strong>🔗 瞬间打通你的「人工智能」与「大数据」两条业务线！</strong><br/>
+          学完这节你会发现：<strong>垃圾数据进，垃圾答案出（Garbage In, Garbage Out）</strong>。企业想上 AI 知识库或数据分析 Agent，前置动作往往是<strong>数据清洗、去重、口径统一、元数据标注与权限治理</strong>——卖 AI 场景正好反向拉动大数据治理业务！
+        </div>
+      `,
+      bridgeHtml: `
+        <p>右边用 3 步带你拿一组真实的 100 题评估数据，亲手做一次知识库故障诊断与调优效果测算：</p>
+        <ul class="bridge-list">
+          <li><strong>主角数据</strong>：测试集 <code>100 道业务题</code>，调整「初版纯向量召回命中数」「混合检索+Rerank 提升数」「文档冲突/乱码导致答错数」。</li>
+          <li><strong>第 1 步（定位病根）</strong>：拆解最终答错的题目里，到底多少是「没搜出来（漏召回）」，多少是「搜出来了但模型答错（生成/数据冲突）」——治病绝不开错药！</li>
+          <li><strong>第 2 步（混合检索 + Rerank 精排模拟）</strong>：直观对比纯向量检索 vs 加上关键词+Rerank 重排后，真正包含准确编号的段落如何从第 9 名跃升到第 1 名！</li>
+          <li><strong>第 3 步（数据治理终极收益）</strong>：把「旧版冲突文档干扰」清零后，看端到端准确率如何从演示级（65%）跨过生产可用线（90%+）！</li>
+        </ul>
+      `,
+    },
+
+    // ---------------- 第三阶段：Vibe Coding 与 Agent 工作流 ----------------
+
+    // 17. Vibe Coding 高效实现与工程化用法
+    vibe_coding_workflow: {
+      l2Goal: "掌握零代码背景也能稳稳做出可用工具的「Vibe Coding 工程化四步法」（定规则 → 拆小步 → 看预览审查 → 随时回滚），明确它能做什么、不能做什么。",
+      prevNext: {
+        where: "【第三阶段开篇 · 零代码产品经理的超级外挂】很多人以为不懂编程就只能停留在画 PPT；其实你现在正在用的这个单机精讲教程和线上手机版，正是 Vibe Coding 的鲜活成品！",
+        next: "会用 AI 帮自己造小工具后，下一节我们看如何打造能自主规划、调外部工具干活的 Agent 智能体，以及低代码平台的真实边界！"
+      },
+      explainHtml: `
+        <p><strong>Vibe Coding（自然语言驱动编程）</strong>不是“随便扔一句模糊的话让 AI 盲写”，而是一套人当<strong>产品总设计师 + 验收官</strong>、AI 当<strong>全栈执行工程师</strong>的工程协作方法：</p>
+        <div class="concept-grid">
+          <div class="concept-card">
+            <div class="concept-tag">1. 为什么新手直接让 AI 写常崩？</div>
+            <p>一次性提 10 个大需求、不给规则边界、不看中间结果就一直叠加修改——最后代码越来越乱，改一个 bug 冒出三个新 bug。</p>
+          </div>
+          <div class="concept-card">
+            <div class="concept-tag">2. 工程化四板斧（你其实已在用！）</div>
+            <p>① <strong>规则文件</strong>（把你的口径、风格、目录规矩写固定，类似 <code>03_Memory/</code>）；<br/>② <strong>先对齐方案再动手</strong>（分步迭代，每次只加 1 个清晰功能）；<br/>③ <strong>自动化自检与审查</strong>（每改一步必须验算/实测）；<br/>④ <strong>留版本可回滚</strong>（Git 提交，改歪了 1 秒退回）。</p>
+          </div>
+        </div>
+        <p><strong>常见工具与政企内网选型直觉</strong>：</p>
+        <ul class="step-prose-list">
+          <li><strong>公网个人/创新原型</strong>：Antigravity、Cursor、Claude Code、Trae、CodeBuddy 等，30 分钟就能把想法变成可点击的互动原型（比干讲 PPT 强 10 倍！）。</li>
+          <li><strong>政企内网合规边界</strong>：涉及客户核心生产代码与涉密数据时，<strong>严禁把涉密代码发往公网工具</strong>，需选用支持内网私有化部署或对接内网私有模型的编码工具。</li>
+        </ul>
+        <div class="callout-tip">
+          <strong>🚀 对产品经理的直接提效场景</strong><br/>
+          用 Vibe Coding 别去手搓大型 ERP，而是专攻<strong>“高价值轻量工具”</strong>：① 互动演示 Demo（见客户/汇报用）；② 数据清洗与月报/通报自动核对脚本；③ 报价/成本/场景评估单文件小工具（直接发微信给地市团队用）！
+        </div>
+      `,
+      bridgeHtml: `
+        <p>右边用 3 步带你对比「盲目许愿式提问」vs「工程化 Vibe Coding」的返工率与交付速度差距：</p>
+        <ul class="bridge-list">
+          <li><strong>主角参数</strong>：一个含 <code>6 个功能模块</code> 的产品管理小工具，调整「每次迭代拆分数」和「是否有规则文件与验收步骤」。</li>
+          <li><strong>第 1 步（看任务拆解粒度）</strong>：对比一次塞 6 个需求（容易糊掉）vs 拆成 3~4 轮小步快跑（每步清晰可控）。</li>
+          <li><strong>第 2 步（规则文件的威力）</strong>：直观看到写好规则文件后，AI 遵循业务口径、不瞎编乱改的稳定度提升。</li>
+          <li><strong>第 3 步（适用边界自检）</strong>：3 秒判断手头这个想法适合「Vibe Coding 自己 1 小时搞定」还是「必须立项交给专业交付团队」！</li>
+        </ul>
+      `,
+    },
+
+    // 18. Agent 架构、工具调用与低代码平台边界
+    tool_calling: {
+      l2Goal: "掌握 Agent 五大核心要素（规划/记忆/工具/执行/反思）与 Function Calling 机制，理解人工复核节点（HITL），并能一眼看穿“低代码拖拽平台为何难撑复杂真实交付”。",
+      prevNext: {
+        where: "【第三阶段第 2 站 · 从“动嘴回答”进化到“动手办事”】RAG 让模型能查资料，而 Agent（智能体）给大模型装上了手脚，让它能查库、算账、调接口、走审批！",
+        next: "懂了技术怎么搭（全栈/RAG/Vibe Coding/Agent），第四阶段我们切入最决定业务成败的「场景评估、成本报价与交付管控」！"
+      },
+      explainHtml: `
+        <p>很多人把“多轮聊天”也叫 Agent，其实真正的 <strong>Agent（智能体）= 大模型大脑 + 5 大组件</strong>：</p>
+        <div class="concept-grid">
+          <div class="concept-card">
+            <div class="concept-tag">1. 规划（Planning）</div>
+            <p>把复杂目标拆成步骤。主流两种模式：<strong>ReAct</strong>（边想边做、看一步走一步）与 <strong>Plan-and-Execute</strong>（先列完整清单再逐项执行）。</p>
+          </div>
+          <div class="concept-card">
+            <div class="concept-tag">2. 工具调用（Function Calling）</div>
+            <p>模型并不真的按键盘，而是按固定格式（JSON）吐出“请帮我调 XX 接口，参数是 YY”，由外围程序执行后把结果喂回给它！</p>
+          </div>
+          <div class="concept-card">
+            <div class="concept-tag">3. 记忆（Memory）+ 反思</div>
+            <p>短期记忆靠上下文，长期记忆靠知识库/数据库；执行报错时看错误日志自我修正重试（但必须设最大重试次数防止死循环烧光 Token！）。</p>
+          </div>
+          <div class="concept-card">
+            <div class="concept-tag">4. 人工复核节点（HITL）</div>
+            <p><strong>政企生产底线</strong>：查数据可以全自动，但凡涉及<strong>发邮件、改台账、发通知、扣费、下工单</strong>，必须在关键节点卡一道人工点「确认」再放行！</p>
+          </div>
+        </div>
+        <div class="callout-warn">
+          <strong>🔥 FDE 交付班核心真相：为什么低代码拖拽平台（如 Coze / Dify）常撑不起复杂真实交付？</strong><br/>
+          拖拉拽搭建 Demo 只需半天，非常适合<strong>前期验证和轻量个人工作流</strong>；但到了政企复杂生产系统，往往遇到四大死穴：① 复杂条件分支画成一团“蜘蛛网”极难维护；② 无法精细控制复杂鉴权、日志审计与事务回滚；③ 多系统异常重试与超时容错难控；④ 没法做版本管理、自动化测试与多人协作。<strong>所以：POC 演示用低代码抢速度，复杂生产交付往往需要代码级状态图编排（如 LangGraph）！</strong>
+        </div>
+      `,
+      bridgeHtml: `
+        <p>右边用 3 步模拟一个「帮产品经理查某地市 5G 专网进度并草拟催办单」的真实 Agent 执行循环：</p>
+        <ul class="bridge-list">
+          <li><strong>主角参数</strong>：调整「最大步数上限」「单步成功率」和「是否开启人工复核 HITL」。</li>
+          <li><strong>第 1 步（ReAct 思考-行动-观察）</strong>：亲眼看模型如何输出 JSON 工具调用指令 → 程序查库返回数字 → 模型再决定下一步。</li>
+          <li><strong>第 2 步（多步串联概率陷阱！）</strong>：调一调单步成功率（比如 90%），亲眼算清连续跑 5 步后整体成功率为什么会掉到 <strong>59%</strong>——瞬间懂为什么 Agent 步骤越长越容易翻车！</li>
+          <li><strong>第 3 步（HITL 人工兜底 + 低代码选型判据）</strong>：一键判断当前场景该用低代码平台还是代码级开发！</li>
+        </ul>
+      `,
+    },
+
+    // ---------------- 第四阶段：AI 场景评估、成本报价与交付管控 ----------------
+
+    // 19. 场景机会识别、能力边界与三级承诺管理
+    ai_scene_and_boundary: {
+      l2Goal: "掌握「场景机会四问」、会画「能力边界清单（能做/有条件做/不能做）」，牢记「演示级 / POC 级 / 生产级」三级承诺口径，提前避开政企 AI 五大典型翻车坑。",
+      prevNext: {
+        where: "【第四阶段开篇 · 防翻车总开关】客户张口就说“给我做一个能替我干所有活的大模型”，如果你顺着承诺了，交付必翻车！怎么把模糊愿望拆成能落地、能验收的靠谱场景？",
+        next: "选对靠谱场景、定好验收边界后，下一节直接算最敏感的真金白银：GPU 算力、Token 成本与完整项目报价逻辑！"
+      },
+      explainHtml: `
+        <p>FDE 解决方案班最核心的护身符，是三套防止项目“签单爽、交付哭”的标准化标尺：</p>
+        <ol class="step-prose-list">
+          <li><strong>标尺一：场景机会点四问（不满足 3 条以上果断降级！）</strong>
+            <br/>① <strong>客户价值够大吗？</strong>（省了大量重复人工或直接提收入/降风险）
+            <br/>② <strong>数据可得吗？</strong>（数据在客户手里吗？电子化了吗？肯拿出来清洗吗？）
+            <br/>③ <strong>技术可行吗？</strong>（在当前 RAG/Agent 能力边界内，不要求 100% 零容错创造）
+            <br/>④ <strong>能复制推广吗？</strong>（做完一个标杆，能否产品化复制到全省其他地市/同类客户？）
+          </li>
+          <li><strong>标尺二：需求解构四步（破除“我要一个大模型”迷思）</strong>
+            <br/>别顺着客户聊模型参数，拉回业务：<strong>业务流程 → 卡点痛点 → AI 可执行子任务 → 可量化验收指标</strong>。
+          </li>
+          <li><strong>标尺三：效果承诺必须分三级（丑话说在前面！）</strong>
+            <div class="concept-grid" style="margin-top:6px;">
+              <div class="concept-card">
+                <div class="concept-tag">演示级（Demo）</div>
+                <p>用精选样例跑通流程，证明“能长这样”，<strong>不承诺</strong>开放提问准确率。</p>
+              </div>
+              <div class="concept-card">
+                <div class="concept-tag">POC 验证级</div>
+                <p>拿客户真实小样本数据实测，约定明确评估集与达标线（如召回率 ≥ 85%），过线再转正式立项。</p>
+              </div>
+              <div class="concept-card">
+                <div class="concept-tag">生产级（上线）</div>
+                <p>要求高并发、权限隔离、引用溯源、日志审计、人工复核兜底与运维 SLA，周期和预算远高于 Demo！</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+        <div class="callout-warn">
+          <strong>💥 政企 AI 五大典型翻车复盘（开会直接照着查！）</strong><br/>
+          ① <strong>幻觉失控</strong>（没加 RAG 溯源和拒答规则）；② <strong>数据不可用</strong>（签完合同发现全是纸质扫描件和冲突旧文）；③ <strong>集成不可行</strong>（老旧 OA/ERP 根本没接口或厂商要天价对接费）；④ <strong>算力估算拍脑袋</strong>（上线 50 人同时用直接卡死）；⑤ <strong>责任边界不清</strong>（没写明客户需配合提供清洗数据和业务专家验收）。
+        </div>
+      `,
+      bridgeHtml: `
+        <p>右边我们做了一个<strong>「AI 场景四维体检打分器」</strong>，把你脑海里想到的任何一个政务/工业/办公 AI 想法输进去，3 步测出它能不能做：</p>
+        <ul class="bridge-list">
+          <li><strong>主角参数</strong>：给「客户价值」「数据可得性」「技术可行性」「可复制性」分别打 <code>1~5 分</code>。</li>
+          <li><strong>第 1 步（综合体检总分）</strong>：自动计算总分并识别“致命短板”（注意：只要<strong>数据可得性 ≤ 2 分</strong>，哪怕其他全是满分也属于高危红灯！）。</li>
+          <li><strong>第 2 步（能力清单归类）</strong>：自动生成「能做 / 有条件做 / 暂缓不做」分级结论与必须前置写的客户配合项。</li>
+          <li><strong>第 3 步（三级承诺与验收口径模板）</strong>：一键对应给出 Demo / POC / 生产级该怎么谈预期、怎么防翻车！</li>
+        </ul>
+      `,
+    },
+
+    // 20. GPU 算力、Token 成本估算与报价逻辑
+    ai_cost_and_pricing: {
+      l2Goal: "打通第一阶段显存公式与真实商业报价：会快速估算本地私有化需要多少显存/GPU 卡、云端 API 每月花多少 Token 钱，并看懂「软件+算力+实施+运维」四块报价结构。",
+      prevNext: {
+        where: "【第四阶段第 2 站 · 把底层公式变成真金白银的账本】第一阶段你学了量化显存和 KV Cache 公式，现在直接把它升级成方案评审必用的「算力与 Token 报价速算器」！",
+        next: "算清账本之后，第四阶段最后一节我们打通「异议应对 + 与交付团队会签五要点 + 商机转化闭环」！"
+      },
+      explainHtml: `
+        <p>做产品经理和业务统筹，最怕方案书里算力和报价拍脑袋。其实只需掌握<strong>两笔核心账本 + 一张四宫格报价表</strong>：</p>
+        <div class="concept-grid">
+          <div class="concept-card">
+            <div class="concept-tag">账本 A：内网私有化（买/租 GPU 卡）</div>
+            <p><strong>总显存需求 ≈ 模型权重显存 + (单并发 KV Cache × 峰值并发数) + 20% 安全余量</strong>。<br/>记住我们在第一阶段学过的速算：INT4 权重 ≈ 参数量(B) × 0.5GB，FP16 ≈ 参数量(B) × 2GB。算出总显存再除以单卡显存（如 24GB / 64GB / 80GB），立刻知道至少要几张卡！</p>
+          </div>
+          <div class="concept-card">
+            <div class="concept-tag">账本 B：云端 API（按 Token 付费）</div>
+            <p><strong>月度成本 = 日均调用次数 × 30 天 × (单次输入+输出 Token) × 单价</strong>。<br/>别忘了第一阶段学的<strong>两把省钱剪刀</strong>：① OneAPI 简单题分流给小模型；② 固定长提示词放最前面吃满 <strong>Prompt Caching</strong> 折扣！</p>
+          </div>
+        </div>
+        <p><strong>完整项目报价的 4 块构成（缺一块就亏本！）</strong>：</p>
+        <ol class="step-prose-list">
+          <li><strong>算力资源费</strong>：GPU 服务器采购/租赁，或云端 Token 预估消耗包；</li>
+          <li><strong>软件/平台许可费</strong>：模型底座、知识库引擎、智能体平台或定制应用模块；</li>
+          <li><strong>实施与数据治理费</strong>：<strong>最容易漏算！</strong>包括文档清洗入库、RAG 评估调优、老旧业务系统接口联调；</li>
+          <li><strong>持续运维与迭代费</strong>：模型升级、知识库更新机制、坏例回流调优（AI 不是“一锤子交钥匙软件”！）。</li>
+        </ol>
+        <div class="callout-tip">
+          <strong>💰 POC 与正式项目的价格关系</strong><br/>
+          POC 验证尽量做成<strong>小额收费或明确转正抵扣</strong>，限定周期（2~4 周）、限定 1 个核心场景和 1 份样本数据集，严防陷入“免费无限期帮客户做定制开发”的泥潭！
+        </div>
+      `,
+      bridgeHtml: `
+        <p>右边直接就是一个<strong>「私有化 GPU vs 云端 Token 双向成本速算器」</strong>，把你真实的客户参数填进去，3 步出账本：</p>
+        <ul class="bridge-list">
+          <li><strong>主角参数</strong>：模型规模（如 <code>32B</code>）、峰值并发人数（如 <code>20 人</code>）、每日总提问次数（如 <code>2000 次</code>）、平均单次消耗 Token（如 <code>3000</code>）。</li>
+          <li><strong>第 1 步（私有化显存与 GPU 卡数）</strong>：把 INT4 权重 + 20 路并发 KV Cache + 余量全加上，直接算出需要几张 <code>80GB</code> 级算力卡！</li>
+          <li><strong>第 2 步（云端 Token 月费账本）</strong>：实时算出每月消耗多少百万 Token、按 <code>4 元/百万 Token</code> 合多少钱一个月。</li>
+          <li><strong>第 3 步（两条路线性价比对比 + 报价四块清单）</strong>：一眼看清这个规模下，到底是买卡私有化划算，还是混合/云端 API 划算！</li>
+        </ul>
+      `,
+    },
+
+    // 21. 异议应对、与交付会签及商机转化闭环
+    ai_system_eval: {
+      l2Goal: "掌握面对数据安全/效果/大厂竞争的高频异议应答框架，牢记立项前与交付团队「会签五要点（数据/集成/算力/工期/风险）」，跑通商机到正式项目的完整闭环。",
+      prevNext: {
+        where: "【第四阶段收官 · 统筹管理与防踩雷闭环】方案写好了、账也算清了，客户总爱问“为什么不用大厂现成产品？”，交付团队也怕前方乱承诺——怎么把前后方拧成一股绳？",
+        next: "打通技术与商业闭环后，最后进入第五阶段：把这一切融合成「个人 AI 提效系统 + 5G 专网融合数智安实战蓝图」！"
+      },
+      explainHtml: `
+        <p><strong>一、客户最爱问的 3 个尖锐异议 & 运营商差异化破局点</strong>：</p>
+        <div class="concept-grid">
+          <div class="concept-card">
+            <div class="concept-tag">异议 1：“为什么不直接用大厂网页版？”</div>
+            <p><strong>破局点</strong>：大厂公网版① <strong>数据要出内网</strong>，过不了政务/国企安全合规；② <strong>接不进内部 OA/ERP/专网终端</strong>；③ 没法做本地驻场清洗数据与持续运维。我们卖的不是裸模型，是<strong>“安全专网+私有部署+业务集成+属地服务”</strong>！</p>
+          </div>
+          <div class="concept-card">
+            <div class="concept-tag">异议 2：“你们能保证 100% 准确吗？”</div>
+            <p><strong>破局点</strong>：坦诚告知大模型概率本质（任何厂商拍胸脯 100% 都是忽悠），转而承诺<strong>可控工程兜底</strong>：RAG 原文溯源 + 低置信度拒答 + 关键动作人工复核（HITL）+ POC 真实数据量化验收！</p>
+          </div>
+          <div class="concept-card">
+            <div class="concept-tag">异议 3：“预算不够买一堆高端 GPU 卡”</div>
+            <p><strong>破局点</strong>：不硬推千亿大模型！用<strong>量化小尺寸行业模型（7B~32B）+ 混合部署 + 先单场景 POC 验证见效再扩容</strong>，把起步门槛降下来。</p>
+          </div>
+        </div>
+        <p><strong>二、作为业务统筹，立项前必须和交付团队死磕的「会签五要点」</strong>：</p>
+        <div class="pipeline-mini">
+          <div class="pipe-step pipe-blue"><strong>1. 数据会签</strong>：数据是谁提供？电子化率多少？涉密权限怎么切分？</div>
+          <div class="pipe-step pipe-purple"><strong>2. 集成会签</strong>：要对接哪些存量系统（OA/ERP/数据库）？对方是否开放接口、接口费谁出？</div>
+          <div class="pipe-step pipe-green"><strong>3. 算力会签</strong>：客户机房有没有卡、有没有电和制冷？离线内网能不能装镜像？</div>
+          <div class="pipe-step"><strong>4. 工期会签</strong>：POC（2~4周）和正式交付里程碑，留足数据清洗和联调缓冲期！</div>
+          <div class="pipe-step"><strong>5. 风险与除外责任</strong>：白纸黑字写清“客户数据延迟/接口未开放导致的延期责任归属”。</div>
+        </div>
+      `,
+      bridgeHtml: `
+        <p>右边我们做了一个<strong>「项目立项会签风险雷达」</strong>，把上述 5 大会签项变成可勾选/打分的实时体检工具：</p>
+        <ul class="bridge-list">
+          <li><strong>主角参数</strong>：给「数据就绪度」「系统接口开放度」「算力环境就绪度」「验收口径清晰度」打 <code>1~5 分</code>。</li>
+          <li><strong>第 1 步（立项风险定级）</strong>：实时算出项目健康度与最高风险项，提前预警“带病签单”！</li>
+          <li><strong>第 2 步（商机转化四步漏斗）</strong>：串联「商机登记 → 技术可行性会签 → POC 样板立项 → 正式规模化项目」全链路动作。</li>
+          <li><strong>第 3 步（交付防扯皮检查清单）</strong>：生成可直接贴进立项评审会的一页纸前置约束项！</li>
+        </ul>
+      `,
+    },
+
+    // ---------------- 第五阶段：个人提效与「5G专网+AI」实战 ----------------
+
+    // 22. 个人 AI 知识系统与「5G专网+数智安」融合实战
+    obsidian_ai_os: {
+      l2Goal: "把前四阶段融会贯通到两条真实主线：对内跑通「个人知识库 + 规则体系 + 自动化提效闭环」，对外形成「5G 专网 + 私有化 AI + 大数据治理」的差异化融合产品思路。",
+      prevNext: {
+        where: "【第五阶段终极实战 · 双线融合落地】学完底层原理、全栈部署、RAG 数据治理、Vibe Coding、Agent 与方案报价，最后一步是把知识真正变成你的个人生产力与业务护城河！",
+        next: "🏆 恭喜完成全部五阶段系统学习！后续你可以持续把真实业务实战中的新问题沉淀进本工作台的「常见问题快查」与「术语词典」，让它越用越强！"
+      },
+      explainHtml: `
+        <p>真正学会 AI 的标志不是背完概念，而是它在你的工作里<strong>每天帮你省时间、帮业务长增量</strong>。把前四阶段的能力收束成<strong>「对内提效 + 对外拓展」双螺旋实战蓝图</strong>：</p>
+        <div class="concept-grid">
+          <div class="concept-card">
+            <div class="concept-tag">主线一（对内）：个人 AI 产品管理提效系统</div>
+            <p><strong>核心架构</strong>：<strong>单一知识底座（Obsidian）+ 稳定规则层（口径/模板/写法规范）+ 实时台账源 + Vibe Coding 轻量工具</strong>。<br/>
+            <strong>落地动作</strong>：① 会议纪要/政策/通报自动提炼去重入库；② 周报、月报、领导汇报自动按口径生成初稿；③ 用 Vibe Coding 把高频查账、算成本、评估表做成随手可用的单文件小工具！</p>
+          </div>
+          <div class="concept-card">
+            <div class="concept-tag">主线二（对外）：「5G 专网 + 数智安」差异化融合产品</div>
+            <p><strong>核心壁垒</strong>：纯模型厂不懂专网安全，纯网络队不懂 AI 落地；把两者合体，打造可复制的行业产品包：<br/>
+            • <strong>政务/警务/医保</strong>：5G 行业专网（移动安全接入）+ 内网私有化轻量模型 + 带权限隔离的政策/案卷 RAG；<br/>
+            • <strong>工业互联网</strong>：5G 专网回传设备数据 + 大数据清洗治理 + 故障排查知识库与工单 Agent（带人工复核）！</p>
+          </div>
+        </div>
+        <div class="callout-tip">
+          <strong>🌟 从“项目驱动”迈向“产品驱动”的关键一跃</strong><br/>
+          每次帮地市或客户啃下一个标杆项目后，立刻用第四阶段的思路复盘提炼出<strong>「标准化场景卡 + 数据清洗清单 + 算力报价表 + 交付边界模板」</strong>——这正是把零散项目沉淀成可全省复制的“标品与打法”的终极闭环！
+        </div>
+      `,
+      bridgeHtml: `
+        <p>右边 3 步让你亲自算一笔<strong>「个人提效 ROI 账 + 5G 专网融合 AI 场景组合器」</strong>，为整个学习旅程画上实战句号：</p>
+        <ul class="bridge-list">
+          <li><strong>主角参数</strong>：每周花在材料整理/周报月报/重复查数上的小时数（默认 <code>8 小时</code>）、AI 自动化提效比例（默认 <code>60%</code>）、行业场景编号（1=政务/警务/医保，2=工业互联网）。</li>
+          <li><strong>第 1 步（个人提效年度账本）</strong>：实时算出用好个人 AI 知识系统，一年能为你省回多少小时深度思考时间！</li>
+          <li><strong>第 2 步（5G 专网 + AI/大数据融合架构匹配）</strong>：按你选的行业场景，一键拼出「网络承载 + 数据治理 + 模型部署 + 应用形态」四件套组合。</li>
+          <li><strong>第 3 步（30 天行动清单）</strong>：生成一份立刻可以执行的个人提效 + 业务拓展落地节奏表！</li>
+        </ul>
+      `,
+    },
+  });
 })();
 
   </script>
@@ -4770,6 +5443,735 @@ window.__DEFAULT_PROGRESS__ = {"profile": {"learner_goal": "从底层原理出�
   };
 })();
 
+// AI 底层原理与 FDE 实战单机精讲教程 - 第二至五阶段 10 节互动分步演示与计算器
+// 每节均与 lessons_fde.js 无缝衔接，支持修改参数实时重算 + 通关自测。
+
+(function () {
+  window.MATH_DEMOS = window.MATH_DEMOS || {};
+
+  function r1(n) {
+    return Number.isFinite(n) ? Number(n.toFixed(1)) : 0;
+  }
+  function r2(n) {
+    return Number.isFinite(n) ? Number(n.toFixed(2)) : 0;
+  }
+  function fmt(n) {
+    const v = r2(n);
+    return Object.is(v, -0) ? "0" : String(v);
+  }
+  function numCell(val, cls = "") {
+    return `<span class="math-cell ${cls}">${val}</span>`;
+  }
+  function barItem(label, pct, valText, colorCls = "") {
+    const safePct = Math.max(2, Math.min(100, pct));
+    return `
+      <div class="demo-bar-row">
+        <div class="demo-bar-meta"><span>${label}</span><strong>${valText}</strong></div>
+        <div class="demo-bar-track"><div class="demo-bar-fill ${colorCls}" style="width:${safePct}%"></div></div>
+      </div>
+    `;
+  }
+
+  Object.assign(window.MATH_DEMOS, {
+    // 13. AI 全栈五层架构与三种网络部署
+    ai_stack_and_deploy: {
+      subtitle: "政企部署形态决策模拟器：调涉密等级与预算，自动推演五层选型与网络拓扑",
+      inputs: [
+        { key: "sec", label: "涉密等级(1-5)", value: 4, step: 1, min: 1, max: 5 },
+        { key: "budget", label: "硬件预算(万)", value: 30, step: 10, min: 0, max: 500 },
+        { key: "users", label: "活跃人数", value: 100, step: 50, min: 10, max: 5000 },
+      ],
+      build(p) {
+        let mode = "外网协同（云端 API）";
+        let modeCls = "hl-blue";
+        let netNote = "公网 HTTPS 调用云端大模型 API，零硬件投入、上线最快。";
+        if (p.sec >= 4 && p.budget >= 20) {
+          mode = "内网私有化部署（数据不出门）";
+          modeCls = "hl-green";
+          netNote = "GPU 服务器 + 模型 + 知识库全放内网机房，配合 5G 行业专网实现移动终端安全隔离回传！";
+        } else if (p.sec >= 3) {
+          mode = "混合搭建（敏感留内 + 通用走云）";
+          modeCls = "hl-purple";
+          netNote = "核心敏感文档与轻量小模型留内网/边缘节点，脱敏后的复杂推理通过安全专线调用云端大模型。";
+        }
+        return [
+          {
+            title: "第 1 步：把客户需求精准定位到 AI 全栈五层",
+            bridge: `面对 ${p.users} 名业务用户的真实诉求，先分清每一层谁负责什么，绝不把问题全推给“换大模型”。`,
+            intuition: "基础设施给算力与安全网、平台层管路由与日志、模型层出大脑、数据层管知识清洗与权限、应用层接业务界面。",
+            html: `
+              <div class="calc-line">应用层：面向 ${numCell(p.users + " 人", "hl-blue")} 的问答/办公/业务系统界面</div>
+              <div class="calc-line">数据层：文档清洗 + 向量库 + 涉密 ${numCell("Lv." + p.sec, "hl-purple")} 权限拦截</div>
+              <div class="calc-line">平台/模型/基础层：API 路由网关 + 开源/云模型 + GPU 与安全专网</div>
+            `,
+            handoff: `定位完五层职责，第 2 步根据涉密等级 Lv.${p.sec} 和硬件预算 ${p.budget} 万，自动判定网络部署形态！`,
+            deepDive: `<p>日常评审方案时，如果交付方只谈第 3 层“用什么模型”，绝口不提第 4 层数据清洗和第 1 层网络隔离，这个方案多半还没落地就得翻车。</p>`,
+            formula: "企业 AI 系统 = 基础设施(算力+专网) + 平台层 + 模型层 + 数据层 + 应用层",
+          },
+          {
+            title: "第 2 步：三种网络部署形态自动推荐",
+            bridge: `输入涉密等级 = ${p.sec}（≥4 代表政务/警务/医保/核心内网要求）、硬件预算 = ${p.budget} 万。`,
+            intuition: "数据越涉密、越不能出内网，就越倾向私有化或混合部署；预算有限且非涉密，优先云端 API 跑通价值！",
+            html: `
+              <div class="calc-line">系统推荐形态：${numCell(mode, modeCls)}</div>
+              <div class="calc-note">${netNote}</div>
+              <div class="calc-note">👉 试试把上方 <code>涉密等级</code> 调成 <code>1</code> 或把 <code>硬件预算</code> 调成 <code>5</code>，观察推荐结果如何实时切换！</div>
+            `,
+            handoff: "确定部署形态后，第 3 步把“客户终端 → 安全网络 → 平台模型 → 应用界面”的全景拓扑过一遍！",
+            deepDive: `<p><strong>5G 专网嫁接点</strong>：当涉密等级 ≥ 4 且终端在野外/园区/执法现场移动作业时，传统固网拉不到现场、公网又不合规，<strong>5G 行业专网 + 内网私有化模型</strong>就是无可替代的组合拳！</p>`,
+            formula: "部署选型 = f(数据合规涉密级别, 算力硬件预算, 业务并发规模)",
+          },
+          {
+            title: "第 3 步：从客户机房到应用界面的端到端拓扑自检",
+            bridge: `确认采用「${mode}」，落地前必须核对 3 道网络与安全关卡。`,
+            intuition: "从终端发出一句话到返回答案，每经过一道网络边界都要明确“走什么网、谁鉴权、日志存哪”。",
+            html: `
+              <div class="calc-line">链路：移动/PC 终端 → ${numCell(p.sec >= 4 ? "5G专网 / 政企内网" : "安全HTTPS / 专线", "hl-blue")} → API 网关鉴权 → 模型与知识库</div>
+              <div class="calc-line">必查 3 项：${numCell("① 数据是否出境/出内网", "hl-green")} &nbsp; ${numCell("② 防火墙端口策略", "hl-amber")} &nbsp; ${numCell("③ 调用日志留痕", "hl-purple")}</div>
+            `,
+            handoff: "五层架构与网络边界已通！下一节看应用层与模型层之间的统一标准接口——OpenAI /v1 协议与多模型路由！",
+            deepDive: `<p>运营商做政企项目，最大的信任背书就是网络合规与数据安全。把这 3 项放进方案书首页，IT 负责人立刻放心一半！</p>`,
+            formula: "终端 → 承载网(5G专网/内网) → API网关 → RAG数据层 + 模型层 → 审计留痕",
+          },
+        ];
+      },
+      quiz: {
+        question: "某政务/警务客户要求“核心办案与政策数据绝对不能离开内网”，同时一线外勤人员需要用手机移动查知识库，最合适的架构组合是？",
+        options: [
+          "5G 行业专网（安全隔离回传）+ 内网私有化部署模型与知识库",
+          "直接把涉密文件上传到公网免费聊天网页",
+          "只买一堆 GPU 卡放在机房，不做网络与权限设计",
+        ],
+        correct: 0,
+        explain: "完全精准！内网私有化保住“数据不出门”红线，5G 行业专网解决外勤移动安全接入，正好发挥运营商的差异化护城河！",
+      },
+    },
+
+    // 14. 大模型 API 协议、多模型路由与结构化输出
+    llm_api_basics: {
+      subtitle: "透视 OpenAI /v1 标准接口，并亲手算清 OneAPI「大小模型分流路由」每月省多少钱",
+      inputs: [
+        { key: "reqs", label: "月请求数(次)", value: 10000, step: 2000, min: 1000 },
+        { key: "simplePct", label: "简单题占比(%)", value: 70, step: 10, min: 0, max: 100 },
+        { key: "bigPrice", label: "旗舰单价(元/百万T)", value: 10, step: 2, min: 1 },
+        { key: "smallPrice", label: "小模型单价(元/百万T)", value: 1, step: 0.5, min: 0.2 },
+      ],
+      build(p) {
+        const avgTok = 2000; // 单次请求平均输入+输出 Token
+        const totalM = (p.reqs * avgTok) / 1e6;
+        const allBigCost = totalM * p.bigPrice;
+        const simpleRatio = Math.max(0, Math.min(100, p.simplePct)) / 100;
+        const routedCost = totalM * (simpleRatio * p.smallPrice + (1 - simpleRatio) * p.bigPrice);
+        const saved = Math.max(0, allBigCost - routedCost);
+        const savedPct = allBigCost > 0 ? (saved / allBigCost) * 100 : 0;
+        return [
+          {
+            title: "第 1 步：看懂 OpenAI /v1 “万能电源插座”请求结构",
+            bridge: "不管底层接 DeepSeek、Qwen、元景还是内网 vLLM，上层业务发出去的 JSON 格式完全一致。",
+            intuition: "只换 base_url、api_key、model 三个配置项，业务系统一行代码都不用改，彻底避免被单一模型厂商绑死！",
+            html: `
+              <div class="calc-line">地址：${numCell("base_url/v1/chat/completions", "hl-blue")} &nbsp; 身份：${numCell("Bearer API_KEY", "hl-purple")}</div>
+              <div class="calc-line">核心参数：<code>messages(System/User)</code> + <code>temperature: 0.1</code>(稳JSON) + <code>stream: true</code>(流式)</div>
+            `,
+            handoff: "配好标准插座后，第 2 步看看为什么生产环境一定要打开 stream: true（SSE 流式输出）！",
+            deepDive: `<p><strong>System 角色</strong>是给模型立的最高纪律（比如“你只许返回合法 JSON，不允许编造数据”）；<strong>User 角色</strong>才是用户的每次具体提问。</p>`,
+            formula: "POST {base_url}/v1/chat/completions { model, messages, temperature, stream }",
+          },
+          {
+            title: "第 2 步：SSE 流式输出（0.8 秒出首字 vs 干等 12 秒）",
+            bridge: "模型是逐字 Decode 生成答案的，假设一共生成 400 字需要 12 秒。",
+            intuition: "不开流式，用户要盯着转圈圈白屏干等 12 秒才会瞬间弹出整段话；开启 SSE 流式后，每算出 1 个字立刻推给前端，0.8 秒就开始打字机般吐字，体感快 10 倍！",
+            html: `
+              ${barItem("关闭流式（等待全部生成完才显示）", 100, "首字等待 12.0 秒（用户以为卡死了）", "bar-red")}
+              ${barItem("开启 SSE 流式（算完首字立刻推送）", 8, "首字等待 0.8 秒（体感极速丝滑！）", "bar-blue")}
+            `,
+            handoff: `体验丝滑了，但每月 ${p.reqs} 次调用全用最贵旗舰模型太烧钱——第 3 步用 OneAPI 网关做智能分流算账！`,
+            deepDive: `<p>SSE（Server-Sent Events）就是服务器单向持续往浏览器推送文字片段的轻量协议，几乎所有 AI 聊天界面都在用它。</p>`,
+            formula: "TTFT（首字延迟）≪ 总生成耗时（开启 SSE 极大改善交互体验）",
+          },
+          {
+            title: "第 3 步：OneAPI 多模型路由分流省钱账本",
+            bridge: `按每次平均消耗 2000 Token 计，${p.reqs} 次/月 共消耗 ${fmt(totalM)} 百万 Token；其中 ${p.simplePct}% 为简单分类/摘要任务。`,
+            intuition: "杀鸡焉用牛刀！通过 OneAPI 网关把简单任务路由给便宜极速的小模型，只把复杂推理留给旗舰大模型，费用直线跳水！",
+            html: `
+              <div class="calc-line">全用旗舰模型月费 = ${fmt(totalM)} × ${fmt(p.bigPrice)} = ${numCell(fmt(allBigCost) + " 元/月", "hl-red")}</div>
+              <div class="calc-line">智能分流后月费 = ${numCell(fmt(routedCost) + " 元/月", "hl-green")}（立省 ${numCell(fmt(savedPct) + "%", "hl-purple")}！）</div>
+            `,
+            handoff: "API 协议与多模型路由已打通！下一节正式进入政企 AI 落地率最高的「RAG 知识库全链路与分块策略」！",
+            deepDive: `<p>除了省钱，OneAPI 还能按部门分配独立 API Key、设置每月消费上限，并在主模型超时故障时自动秒切备用模型！</p>`,
+            formula: "Cost_routed = Total_M × [ p_simple · P_small + (1 − p_simple) · P_big ]",
+          },
+        ];
+      },
+      quiz: {
+        question: "政企接入大模型时，为什么要坚持使用 OpenAI /v1 兼容协议并加一层 OneAPI 路由网关？",
+        options: [
+          "避免被单一模型厂商代码锁死，可随时低成本切换国产/私有模型、大小模型分流省钱并统一管控额度",
+          "因为只有 OpenAI 公司能跑大模型，国产模型不支持",
+          "为了把流式输出强制改成等待全部生成完再显示",
+        ],
+        correct: 0,
+        explain: "完全精准！标准协议解耦业务代码，路由网关管分流、降本、容灾和部门计费，是企业级架构标配。",
+      },
+    },
+
+    // 15. RAG 知识库全链路与文档分块策略
+    rag_embedding: {
+      subtitle: "调一调 Chunk 分块大小与 Overlap 重叠，亲眼看懂文档切片、权限拦截与可溯源问答",
+      inputs: [
+        { key: "docLen", label: "文档总字数", value: 2400, step: 400, min: 400 },
+        { key: "chunkSize", label: "单块字数 Chunk", value: 500, step: 100, min: 150, max: 1500 },
+        { key: "overlap", label: "重叠字数 Overlap", value: 100, step: 50, min: 0, max: 400 },
+        { key: "topK", label: "召回条数 Top-K", value: 4, step: 1, min: 1, max: 10 },
+      ],
+      build(p) {
+        const safeOverlap = Math.min(p.overlap, Math.floor(p.chunkSize * 0.6));
+        const stride = Math.max(50, p.chunkSize - safeOverlap);
+        const chunks = Math.max(1, Math.ceil(Math.max(0, p.docLen - safeOverlap) / stride));
+        const retrievedChars = Math.min(p.docLen, p.topK * p.chunkSize);
+        const estTokens = Math.round(retrievedChars * 0.75);
+        return [
+          {
+            title: "第 1 步：文档切块（Chunking）与重叠步长计算",
+            bridge: `一份 ${p.docLen} 字的业务规范，按每块 ${p.chunkSize} 字、相邻重叠 ${safeOverlap} 字切分（每次前进净步长 = ${stride} 字）。`,
+            intuition: "切太小（如 100 字）容易断章取义丢掉主语；切太大（如 2000 字）检索时夹带大量废话噪音！留 15%~20% 重叠区能保住跨句语义不断裂。",
+            html: `
+              <div class="calc-line">净步长 = ${p.chunkSize} − ${safeOverlap} = ${numCell(stride + " 字", "hl-blue")}</div>
+              <div class="calc-line">总切块数 ≈ ${numCell(chunks + " 块", "hl-purple")}（每块独立经双向 Embedding 模型转向量入库）</div>
+              <div class="calc-note">${p.chunkSize < 250 ? "⚠️ 当前单块偏小，容易把完整条款切碎！" : p.chunkSize > 1000 ? "⚠️ 当前单块偏大，检索时易混入无关噪音！" : "✅ 当前 300~800 字处于政企制度文档的黄金甜点区！"}</div>
+            `,
+            handoff: `入库了 ${chunks} 个带权限标签的向量块后，第 2 步模拟员工提问时的「先鉴权、再排序」！`,
+            deepDive: `<p>对于带标题层级的 Word/Markdown 制度文件，更高级的做法是<strong>按标题段落自然切分</strong>，并把“文档标题 + 章节名”拼在每一块开头，检索准度能再上一大截！</p>`,
+            formula: "Num_Chunks ≈ ceil((Doc_Len − Overlap) / (Chunk_Size − Overlap))",
+          },
+          {
+            title: "第 2 步：检索前强制权限过滤 + 相似度挑 Top-K",
+            bridge: `普通员工来提问，向量库里有 5 条高相关候选块，但其中 1 条标着「仅领导可见机密」。`,
+            intuition: "红线铁律：必须在算相似度之前，先用元数据过滤器把无权限的块直接踢出候选池，绝不把机密塞进大模型上下文！",
+            html: `
+              <div class="calc-line">候选1 [公开 · 相似度 0.91] → ${numCell("✅ 保留", "hl-green")}</div>
+              <div class="calc-line">候选2 [机密 · 相似度 0.94] → ${numCell("🚫 权限拦截（绝不给模型看！）", "hl-red")}</div>
+              <div class="calc-line">最终按 Top-${p.topK} 选出 ${numCell(p.topK + " 条有权查看的最相关段落", "hl-blue")}</div>
+            `,
+            handoff: `捞出这 ${p.topK} 条合法证据后，第 3 步拼装 Prompt 塞给大模型，并强制带出处防幻觉！`,
+            deepDive: `<p>这就是政企客户最担心的“知识库越权泄密”解法——在向量数据库检索层按 <code>dept_id / role_level</code> 做硬过滤（RBAC），跟大模型聪不聪明无关，100% 硬隔离！</p>`,
+            formula: "TopK = Search(query_vec, filter={role ∈ user_roles}, k=TopK)",
+          },
+          {
+            title: "第 3 步：Prompt 拼装 + 强制引用溯源（治幻觉神器）",
+            bridge: `把刚才捞出的 ${p.topK} 块资料（约 ${retrievedChars} 字 ≈ ${estTokens} Token）连同用户问题一起发给大模型。`,
+            intuition: "加上两条铁指令：① 只许基于给定资料作答，没有就答不知道；② 每句话末尾标出 [来源: 文件名 第X块]，业务人员一眼能点回原文核验！",
+            html: `
+              <div class="calc-line">塞入上下文的参考资料 ≈ ${numCell(estTokens + " Token", "hl-purple")}（相比整库几十万字省掉 99%！）</div>
+              <div class="calc-note"><strong>标准输出样板</strong>：“医保 5G 专网须遵循独立专网接入要求 <code>[来源: 医保专网规范.pdf #块3]</code>。”</div>
+            `,
+            handoff: "搭出可问答、可溯源的知识库只是 60 分！下一节看真实项目怎么靠「混合检索 + Rerank + 大数据治理」冲上 90 分！",
+            deepDive: `<p>注意把 <code>Top-K</code> 调到 10 试试：Token 消耗直接翻倍，而且塞进去的无关噪音越多，大模型越容易被带偏——通常 <strong>Top-3 到 Top-5</strong> 效果最稳。</p>`,
+            formula: "Answer = LLM(System_Rules + TopK_Chunks_With_Source + User_Query)",
+          },
+        ];
+      },
+      quiz: {
+        question: "企业知识库里同时存着公开制度和财务机密，防止普通员工问出机密信息的正确工程做法是？",
+        options: [
+          "入库时给每个分块打权限标签，检索阶段先按提问人身份硬过滤掉无权文档，再送给大模型",
+          "把所有文档都检索出来塞给大模型，只在提示词里叮嘱它“不要泄密”",
+          "把所有文档全部加密成乱码，谁都别查",
+        ],
+        correct: 0,
+        explain: "完全正确！提示词约束有被绕过的风险，权限隔离必须在向量库检索前硬过滤拦截！",
+      },
+    },
+
+    // 16. RAG 效果调优、评估指标与大数据治理
+    rag_eval_data_gov: {
+      subtitle: "拿 100 道业务测试题做体检：诊断漏召回/误召回，亲眼看「混合检索+Rerank+数据清洗」把准确率拉到 90%+",
+      inputs: [
+        { key: "baseRecall", label: "初版纯向量召回(题)", value: 68, step: 5, min: 30, max: 95 },
+        { key: "hybridGain", label: "混合+Rerank提升(题)", value: 22, step: 2, min: 0, max: 35 },
+        { key: "dirtyErr", label: "脏数据/旧文致错(题)", value: 12, step: 2, min: 0, max: 30 },
+      ],
+      build(p) {
+        const total = 100;
+        const baseAcc = Math.max(0, p.baseRecall - p.dirtyErr);
+        const tunedRecall = Math.min(98, p.baseRecall + p.hybridGain);
+        const tunedAccDirty = Math.max(0, tunedRecall - p.dirtyErr);
+        const tunedAccClean = Math.max(0, tunedRecall - Math.round(p.dirtyErr * 0.15));
+        return [
+          {
+            title: "第 1 步：体检初版 RAG（拆解到底错在哪！）",
+            bridge: `用 100 道真实业务测试题跑初版纯向量知识库：成功搜出原文 ${p.baseRecall} 题，但因文档冲突/乱码又答错 ${p.dirtyErr} 题。`,
+            intuition: "不要笼统说“AI 回答不准”！必须把错误拆成两半：没搜出来（漏召回）怪检索；搜出来了还答错，多半怪文档脏乱冲突！",
+            html: `
+              ${barItem("初版召回率（搜出正确段落）", p.baseRecall, `${p.baseRecall}%（漏召回 ${total - p.baseRecall} 题）`, "bar-blue")}
+              ${barItem("初版端到端准确率（最终答对）", baseAcc, `${baseAcc}%（仅演示级，不敢上线！）`, "bar-red")}
+            `,
+            handoff: `先治“漏召回 ${total - p.baseRecall} 题”！第 2 步加上「混合检索 + Rerank 重排」看看效果！`,
+            deepDive: `<p>为什么纯向量会漏掉 ${total - p.baseRecall} 题？因为政企文档里充满<strong>文号、产品编码、缩写（如 UPF、VPDN、2026-10号文）</strong>，纯语义向量对精确编号天生不敏感！</p>`,
+            formula: "端到端准确率 ≈ 检索召回率 × (1 − 数据冲突/生成错误率)",
+          },
+          {
+            title: "第 2 步：上「混合检索 + Rerank 精排」猛提召回率",
+            bridge: `把「向量语义检索 + BM25 关键词精确匹配」合并粗捞 20 条，再过 Rerank 模型精排挑前 5 条，多救回 ${p.hybridGain} 题！`,
+            intuition: "向量懂意思、关键词认精确编号，两者互补后再请更聪明的 Rerank 裁判复审打分，召回率直接拉满！",
+            html: `
+              ${barItem("调优后召回率（混合+Rerank）", tunedRecall, `${tunedRecall}%（+${tunedRecall - p.baseRecall}% 跃升！）`, "bar-purple")}
+              ${barItem("若不清洗脏数据，最终准确率卡在", tunedAccDirty, `${tunedAccDirty}%（仍被 ${p.dirtyErr} 题脏数据拖后腿！）`, "bar-gray")}
+            `,
+            handoff: "你看：就算检索拉到了接近满分，只要知识库里混着过期旧文和扫描乱码，准确率依然上不去！第 3 步看大数据治理的终极威力！",
+            deepDive: `<p>很多团队花 3 个月换各种大模型，准确率只涨了 2%；回头花 1 周把混合检索 + Rerank 加上，准确率直接涨 20%！</p>`,
+            formula: "Hybrid_Score = α·Vector_Sim + (1−α)·BM25  →  Top20  →  Rerank  →  Top5",
+          },
+          {
+            title: "第 3 步：源头大数据治理（清理过期旧文 + 表格解析）",
+            bridge: `把库里冲突的旧版制度归档、修复乱码表格后，脏数据致错从 ${p.dirtyErr} 题压降到 ${Math.round(p.dirtyErr * 0.15)} 题！`,
+            intuition: "这就是 AI 圈的黄金铁律：算法决定下限，数据治理决定上限！卖 AI 项目本质上也在拉动高质量大数据治理需求。",
+            html: `
+              ${barItem("初版纯向量（未治理）", baseAcc, `${baseAcc}%`, "bar-red")}
+              ${barItem("检索调优 + 大数据清洗治理后", tunedAccClean, `${tunedAccClean}%（跨过生产可用线！）`, "bar-blue")}
+            `,
+            handoff: "RAG 建库与调优全部通关！接下来进入第三阶段：零代码产品经理的超级外挂「Vibe Coding」与「Agent 智能体」！",
+            deepDive: `<p>对照你在 ` + "`MySecondBrain`" + ` 里的做法：设立「唯一现行母版 + 旧版归档进 ` + "`99_Archive/`" + ` 默认屏蔽」，其实你早已在个人知识库里践行了最高标准的数据治理！</p>`,
+            formula: "生产级 RAG = 高质量数据治理(70%) + 混合检索与Rerank(20%) + 大模型生成(10%)",
+          },
+        ];
+      },
+      quiz: {
+        question: "业务人员反馈知识库搜“2026年5G专网资费文号”总是搜不出来，而且偶尔把去年作废的旧政策当成现行规定回答，最对症的组合治理方案是？",
+        options: [
+          "用“向量+关键词混合检索+Rerank”解决精确文号漏召回，同时通过数据治理将过期旧政策归档屏蔽",
+          "什么都不改，直接花十倍预算换一个参数更大的大模型",
+          "把 Temperature 调高到 2.0 让模型自己发挥",
+        ],
+        correct: 0,
+        explain: "一针见血！精确文号靠混合检索+Rerank 救，过期旧文干扰靠源头数据治理归档清零，绝不是盲目换大模型能解决的！",
+      },
+    },
+
+    // 17. Vibe Coding 高效实现与工程化用法
+    vibe_coding_workflow: {
+      subtitle: "对比「盲目许愿」vs「工程化 Vibe Coding」，看零代码产品经理如何稳稳造出提效工具",
+      inputs: [
+        { key: "features", label: "功能模块数", value: 6, step: 1, min: 2, max: 12 },
+        { key: "steps", label: "拆分迭代轮数", value: 4, step: 1, min: 1, max: 8 },
+        { key: "hasRules", label: "规则+审查(1有/0无)", value: 1, step: 1, min: 0, max: 1 },
+      ],
+      build(p) {
+        const perRound = r1(p.features / p.steps);
+        const chaosScore = Math.min(95, Math.round(perRound * 18 + (p.hasRules ? 0 : 35)));
+        const successRate = Math.max(15, 100 - chaosScore);
+        const hours = r1(p.features * (p.hasRules ? 0.35 : 0.9) + (perRound > 3 ? 2.5 : 0.4));
+        return [
+          {
+            title: "第 1 步：拆步粒度体检（千万别一次塞 10 个大需求！）",
+            bridge: `你计划做一个包含 ${p.features} 个功能的小工具，拆成 ${p.steps} 轮迭代，平均每轮只让 AI 专注做 ${perRound} 个模块。`,
+            intuition: "AI 一次改的文件越多，越容易顾此失彼把旧功能改坏。每轮只做 1~2 个小功能，测通了再加下一个，速度反而快 3 倍！",
+            html: `
+              <div class="calc-line">每轮平均改动量 = ${p.features} ÷ ${p.steps} = ${numCell(perRound + " 个模块/轮", perRound <= 2 ? "hl-green" : "hl-red")}</div>
+              <div class="calc-note">${perRound <= 2 ? "✅ 节奏极佳！每步清晰可验证，出问题一眼定位。" : "⚠️ 单轮步子太大！建议把上方「拆分迭代轮数」调大，让每轮 ≤ 2 个模块。"}</div>
+            `,
+            handoff: "控制好每轮步子大小后，第 2 步看看「规则文件 + 自动化验收」如何把返工率打下来！",
+            deepDive: `<p>看看我们刚才一起做出这个教程工作台的过程：v1 基础骨架 → v2 分步数学演示 → v3 单机精讲+疑问库 → 动画总览图 → 术语词典 → 手机单文件 → 补齐 FDE 阶段——每一轮都小步验证、零返工！</p>`,
+            formula: "可控性 ∝ 1 / (单轮改动复杂度)",
+          },
+          {
+            title: "第 2 步：规则文件 + 审查回滚的工程化威力",
+            bridge: `当前「规则+审查」开关 = ${p.hasRules ? "开启 (1)" : "关闭 (0)"}（试试改成 0 看看一次成型率暴跌多少！）。`,
+            intuition: "把你的业务口径、配色规范、禁止动哪些旧数据写成规则文件，每次改动后跑自动校验并留 Git 快照，改歪了 1 秒回滚！",
+            html: `
+              ${barItem("一次交付稳定率", successRate, `${successRate}%`, successRate >= 70 ? "bar-blue" : "bar-red")}
+              <div class="calc-line">预计完成耗时 ≈ ${numCell(hours + " 小时", "hl-purple")}（传统从零开发通常需 2~5 天）</div>
+            `,
+            handoff: "那么哪些事适合自己 Vibe Coding 搞定，哪些必须立项交给专业交付团队？第 3 步划清红线！",
+            deepDive: `<p>你作为零代码产品经理，你的核心价值不是去读懂每一行 JavaScript，而是<strong>“清晰定义需求 + 盯紧业务口径 + 验收交互体验”</strong>！</p>`,
+            formula: "工程化 Vibe Coding = 规则文件 + 小步迭代 + 自动测试 + Git 回滚",
+          },
+          {
+            title: "第 3 步：产品经理的 Vibe Coding 适用边界清单",
+            bridge: "记住一句话：用 Vibe Coding 抢占「原型演示、个人提效、轻量工具」高地，把高并发核心生产系统交给交付团队。",
+            intuition: "花 30 分钟做出一个可点击的互动 Demo 去见客户或汇报领导，说服力瞬间秒杀 50 页静态 PPT！",
+            html: `
+              <div class="calc-line">${numCell("✅ 强烈推荐自己做", "hl-green")} 互动 Demo、算力/报价速算网页、周报/数据核对脚本、内部知识小工具</div>
+              <div class="calc-line">${numCell("🚫 交专业交付团队", "hl-red")} 涉密核心生产系统、万人高并发、复杂财务/计费交易、多老旧系统深度集成</div>
+            `,
+            handoff: "掌握 Vibe Coding 造工具后，下一节来看能自主调工具干活的「Agent 智能体架构与低代码边界」！",
+            deepDive: `<p><strong>合规红线提醒</strong>：任何客户涉密数据、内部核心代码，切勿发往公网编码工具；日常练手或公开工具则可放心使用脱敏数据与模拟样例！</p>`,
+            formula: "Vibe Coding 最佳战场 = 快速原型(POC/Demo) + 个人/团队轻量提效工具",
+          },
+        ];
+      },
+      quiz: {
+        question: "零代码产品经理使用 Vibe Coding 制作内部提效工具时，避免“越改越乱、改坏旧功能”的最有效工程习惯是？",
+        options: [
+          "写好规则与边界、按小步分轮迭代、每步实测验证并用版本控制随时可回滚",
+          "把 20 个复杂需求写成一整段话，要求 AI 一次性全部写完不许分步",
+          "完全不做验证，AI 说写好了就直接发给全公司用",
+        ],
+        correct: 0,
+        explain: "完全掌握！规则约束 + 小步迭代 + 自动化自检 + 版本回滚，就是 Vibe Coding 从玩具变生产力的秘诀！",
+      },
+    },
+
+    // 18. Agent 架构、工具调用与低代码平台边界
+    tool_calling: {
+      subtitle: "亲手算懂「多步串联准确率衰减陷阱」，秒懂为何生产 Agent 必须加人工复核且不能迷信纯低代码",
+      inputs: [
+        { key: "steps", label: "任务串联步数", value: 5, step: 1, min: 1, max: 12 },
+        { key: "stepAcc", label: "单步成功率(%)", value: 90, step: 2, min: 60, max: 99 },
+        { key: "hitl", label: "人工复核(1开/0关)", value: 1, step: 1, min: 0, max: 1 },
+      ],
+      build(p) {
+        const prob = Math.pow(p.stepAcc / 100, p.steps) * 100;
+        const riskLevel = p.hitl ? "低风险（关键写入前有人点确认）" : prob < 70 ? "极高风险（可能自动发错消息/改坏台账！）" : "中风险（缺少人工闸门）";
+        const platformRec = p.steps <= 3 ? "轻量固定流：低代码拖拽平台（如 Dify/Coze）即可快速验证" : "复杂多步循环/分支：建议代码级状态图编排（如 LangGraph），防低代码变“蜘蛛网”";
+        return [
+          {
+            title: "第 1 步：ReAct 循环——大模型如何“调用外部工具”？",
+            bridge: "用户指令：“帮我查 A 市 5G 专网本月缺口，如果超过 50 万就起草一份督办函。”",
+            intuition: "大模型并不自己打开数据库，而是吐出标准 JSON 指令让外围程序去查数，拿到真实数字后再思考下一步！",
+            html: `
+              <div class="calc-line">思考 → 行动：输出 ${numCell('{"tool":"query_city","city":"A市"}', "hl-blue")}</div>
+              <div class="calc-line">观察：程序查库返回 ${numCell('{"gap": 68万}', "hl-green")} → 触发下一步：起草督办函草稿！</div>
+            `,
+            handoff: `单步看起来很丝滑，但如果一个 Agent 要连续自动跑 ${p.steps} 步会怎样？第 2 步算一笔吓人的概率账！`,
+            deepDive: `<p>这就是为什么第一阶段强调：<strong>做 Agent 调工具时一定要把 Temperature 调低（0~0.2）</strong>，否则 JSON 少个引号，整条工具链直接报错中断！</p>`,
+            formula: "ReAct 循环：Thought(思考) → Action(JSON调工具) → Observation(看结果) → 重复",
+          },
+          {
+            title: "第 2 步：多步串联的「准确率复利陷阱」",
+            bridge: `假设每一步工具调用的成功率高达 ${p.stepAcc}%，但任务需要连续成功 ${p.steps} 步才算完成。`,
+            intuition: "每多串一步就要乘一次概率！90% 听起来很高，但连乘 5 次就掉到 59%，连乘 10 次直接跌到 35%——这就是为什么不要盲目追求“全自动 20 步超级 Agent”！",
+            html: `
+              <div class="calc-line">整条链一次跑通率 = (${p.stepAcc}%)<sup>${p.steps}</sup> = ${numCell(fmt(prob) + "%", prob >= 75 ? "hl-green" : "hl-red")}</div>
+              ${barItem(`串联 ${p.steps} 步后的端到端成功率`, prob, `${fmt(prob)}%`, prob >= 75 ? "bar-blue" : "bar-red")}
+              <div class="calc-note">👉 试试把「串联步数」从 5 改成 10，再把「单步成功率」改成 95% 感受一下差距！</div>
+            `,
+            handoff: "既然概率无法 100%，政企生产环境怎么兜底？第 3 步看 HITL 人工复核与低代码平台边界！",
+            deepDive: `<p>工程上把长链变稳的秘诀有两个：① <strong>能用确定性代码写的步骤绝不交给大模型猜</strong>；② <strong>缩短链路 + 每步加校验重试</strong>。</p>`,
+            formula: "P_total = (P_step)^N（步数越多，失败概率指数级放大）",
+          },
+          {
+            title: "第 3 步：HITL 人工复核闸门 & 低代码平台边界判定",
+            bridge: `当前串联步数 = ${p.steps}，人工复核开关 = ${p.hitl ? "已开启" : "未开启"}。`,
+            intuition: "查询类动作放手让 AI 跑，写入/发送/审批类动作必须卡一道「人工点确认」；演示用低代码抢速度，复杂生产交付要上代码级状态图！",
+            html: `
+              <div class="calc-line">生产安全评级：${numCell(riskLevel, p.hitl ? "hl-green" : "hl-red")}</div>
+              <div class="calc-line">编排选型建议：${numCell(platformRec, "hl-purple")}</div>
+            `,
+            handoff: "技术底座与智能体边界已全部打通！接下来进入第四阶段：最硬核的「场景四问、三级承诺、算力报价与交付会签」！",
+            deepDive: `<p>以后评审外部厂商方案，如果对方拿一个花哨的低代码拖拉拽画布，却承诺能稳定扛住复杂多系统生产交易且不留人工复核节点，直接亮红牌！</p>`,
+            formula: "靠谱生产 Agent = 确定性流程 + 少量精准工具调用 + HITL 人工复核 + 全链路日志",
+          },
+        ];
+      },
+      quiz: {
+        question: "为什么很多政企客户在用低代码平台做出惊艳的 Agent Demo 后，转入复杂生产交付时常常推倒重做？",
+        options: [
+          "低代码适合快速原型，但在复杂条件分支、精细权限审计、异常重试回滚和多人版本协作上难以支撑复杂生产交付",
+          "因为低代码平台完全不能调用大模型 API",
+          "因为低代码平台生成的字数太少",
+        ],
+        correct: 0,
+        explain: "完全精准！低代码抢 Demo 速度极强，但复杂真实生产系统需要可观测、可回滚、精细鉴权的代码级状态图编排！",
+      },
+    },
+
+    // 19. 场景机会识别、能力边界与三级承诺管理
+    ai_scene_and_boundary: {
+      subtitle: "AI 场景四维体检打分器：3 步测出商机值不值得做、该怎么定三级验收承诺",
+      inputs: [
+        { key: "val", label: "客户价值(1-5)", value: 4, step: 1, min: 1, max: 5 },
+        { key: "data", label: "数据可得(1-5)", value: 3, step: 1, min: 1, max: 5 },
+        { key: "tech", label: "技术可行(1-5)", value: 4, step: 1, min: 1, max: 5 },
+        { key: "scale", label: "可复制性(1-5)", value: 4, step: 1, min: 1, max: 5 },
+      ],
+      build(p) {
+        const total = p.val + p.data + p.tech + p.scale;
+        let verdict = "🟡 有条件做（必须先补齐短板再签正式合同）";
+        let vCls = "hl-amber";
+        if (p.data <= 2) {
+          verdict = "🔴 高危红灯！数据不可得，严禁直接承诺生产上线";
+          vCls = "hl-red";
+        } else if (total >= 16 && p.tech >= 4) {
+          verdict = "🟢 黄金优先场景（立刻立项 POC，沉淀标杆复制！）";
+          vCls = "hl-green";
+        } else if (total <= 11 || p.tech <= 2) {
+          verdict = "🔴 暂缓不做（超出当前能力边界或投入产出比过低）";
+          vCls = "hl-red";
+        }
+        return [
+          {
+            title: "第 1 步：机会点四问打分体检（识别一票否决项！）",
+            bridge: `输入四维评分：客户价值 ${p.val} + 数据可得 ${p.data} + 技术可行 ${p.tech} + 可复制性 ${p.scale}。`,
+            intuition: "不是总分高就能做！只要「数据可得性 ≤ 2 分」，哪怕客户预算再高也绝对不能拍胸脯，必须先立「数据治理前置期」！",
+            html: `
+              <div class="calc-line">综合体检总分 = ${numCell(total + " / 20 分", "hl-blue")}</div>
+              <div class="calc-line">体检结论：${numCell(verdict, vCls)}</div>
+              <div class="calc-note">👉 试试把「数据可得」调成 <code>2</code>，亲眼看“数据一票否决”机制如何亮红灯！</div>
+            `,
+            handoff: "测出场景成色后，第 2 步把功能拆进「能做 / 有条件做 / 不能做」三栏能力清单！",
+            deepDive: `<p>客户常说“我要一个无所不能的政务大模型”，你的正确动作是拿这 4 把尺子把模糊愿望拆成 3~5 个具体小场景，按总分排序挑第一名先做 POC！</p>`,
+            formula: "Score = 价值 + 数据可得 + 技术可行 + 可复制（其中数据可得为硬门槛）",
+          },
+          {
+            title: "第 2 步：能力边界清单（把“丑话说在前面”）",
+            bridge: "签单前白纸黑字列出三栏清单，避免交付阶段客户无休止加需求扯皮。",
+            intuition: "明确告诉客户“哪些我们直接包、哪些需要你先给干净数据与接口、哪些当前大模型做不到”，反而显得极其专业可信！",
+            html: `
+              <div class="calc-line">${numCell("能做", "hl-green")} 制度检索问答(带溯源)、公文/报告初稿、表格指标汇总分析</div>
+              <div class="calc-line">${numCell("有条件做", "hl-amber")} 跨系统写工单/改台账（前置：客户开放接口 + 加人工复核）</div>
+              <div class="calc-line">${numCell("不能做", "hl-red")} 100% 零差错自动执法/医疗确诊、无电子资料凭空预测</div>
+            `,
+            handoff: "清单划清了边界，第 3 步把客户预期锁定在正确的「三级承诺验收口径」上！",
+            deepDive: `<p>绝大多数 AI 项目纠纷都源于：销售按“演示级 Demo”谈的天花乱坠，客户却按“生产级 99.9% 零错误”来验收！</p>`,
+            formula: "防翻车协议 = 能力三栏清单 + 客户前置配合项",
+          },
+          {
+            title: "第 3 步：演示级 / POC 级 / 生产级三级验收口径对照",
+            bridge: `结合当前得分 ${total}/20，建议严格按阶梯推进：先 Demo 对齐认知 → 再 POC 量化过线 → 最后转生产建设。`,
+            intuition: "不要跨过 POC 直接签大额生产总包合同！用 2~4 周真实样本 POC 跑出准确率和算力实测数据，双方心里都有底。",
+            html: `
+              <div class="calc-line"><strong>① 演示级 Demo</strong>：精选样例跑通流程，<strong>仅验交互形态</strong></div>
+              <div class="calc-line"><strong>② POC 验证级</strong>：拿客户 100 题真实测试集跑，<strong>约定召回 ≥ 85% 即转正</strong></div>
+              <div class="calc-line"><strong>③ 生产上线级</strong>：加权限隔离 + 并发压测 + 审计日志 + 运维 SLA</div>
+            `,
+            handoff: "场景选准、边界立住了！下一节直接上手算最关键的真金白银——「GPU 算力、Token 成本与四块报价逻辑」！",
+            deepDive: `<p>对标你管 5G 专网的经验：就像不能没做现场无线勘测就直接承诺 100% 信号全覆盖一样，AI 项目里的 POC 真实数据实测就是“AI 界的无线勘测”！</p>`,
+            formula: "商机推进铁律：Demo(看方向) → POC(验数据与效果) → 生产(建稳定与运维)",
+          },
+        ];
+      },
+      quiz: {
+        question: "客户兴冲冲提出想做一个 AI 项目，四维评估里“客户价值 5 分、技术可行 4 分、可复制性 4 分”，但“数据可得性只有 1 分（全是纸质档案且分散在不同科室不肯共享）”，你应该怎么决策？",
+        options: [
+          "亮红灯！绝不直接承诺生产效果，必须先推动数据电子化与共享治理前置，或暂缓切入其他数据就绪场景",
+          "总分 14 分挺高的，先签生产合同再说，到时候靠大模型自己编",
+          "把模型参数从 8B 换成 70B 就能解决没数据的问题",
+        ],
+        correct: 0,
+        explain: "完全精准！数据可得性是 AI 落地的“一票否决硬门槛”，没数据、没治理，再强的模型也是无米之炊！",
+      },
+    },
+
+    // 20. GPU 算力、Token 成本估算与报价逻辑
+    ai_cost_and_pricing: {
+      subtitle: "私有化 GPU 算力 vs 云端 Token 月费双向速算器（直接衔接第一阶段显存公式！）",
+      inputs: [
+        { key: "paramsB", label: "模型大小(B)", value: 32, step: 8, min: 7, max: 72 },
+        { key: "concurrency", label: "峰值并发人数", value: 20, step: 5, min: 1, max: 200 },
+        { key: "dailyCalls", label: "日均总提问(次)", value: 2000, step: 500, min: 100 },
+        { key: "tokPerCall", label: "单次Token(入+出)", value: 3000, step: 500, min: 500 },
+      ],
+      build(p) {
+        // 私有化显存估算：INT4 权重 ≈ paramsB * 0.55 GB（含激活开销），每路并发 4K 上下文 KV Cache 约 0.5~1.0 GB（按模型比例）
+        const weightGB = p.paramsB * 0.55;
+        const kvPerUserGB = Math.max(0.3, (p.paramsB / 32) * 0.8);
+        const kvTotalGB = p.concurrency * kvPerUserGB;
+        const totalVramGB = (weightGB + kvTotalGB) * 1.2; // 含 20% 安全余量
+        const cards80 = Math.max(1, Math.ceil(totalVramGB / 80));
+        // 云端 Token 月费估算（按均价 4 元 / 百万 Token）
+        const monthlyM = (p.dailyCalls * 30 * p.tokPerCall) / 1e6;
+        const monthlyCost = monthlyM * 4;
+        const yearlyCloudCostW = (monthlyCost * 12) / 10000;
+        const estPrivHardwareW = cards80 * 12; // 粗估单卡含服务器分摊约 12 万级参考量级
+        return [
+          {
+            title: "第 1 步：算清内网私有化至少需要多少显存与 GPU 卡",
+            bridge: `沿用第一阶段速算公式：${p.paramsB}B 模型（INT4 量化）+ ${p.concurrency} 路峰值并发 KV Cache + 20% 运行余量。`,
+            intuition: "很多新手只算模型权重，忘了并发人数一上来 KV Cache 会把显存撑爆！总显存除以单卡 80GB，立刻知道起步至少配几张卡。",
+            html: `
+              <div class="calc-line">模型权重 ≈ ${numCell(r1(weightGB) + " GB", "hl-blue")} + ${p.concurrency} 路并发 KV Cache ≈ ${numCell(r1(kvTotalGB) + " GB", "hl-purple")}</div>
+              <div class="calc-line">含 20% 余量总显存需求 ≈ ${numCell(r1(totalVramGB) + " GB", "hl-amber")} → 至少需 80GB 级算力卡 ${numCell(cards80 + " 张", "hl-green")}</div>
+            `,
+            handoff: `如果这 ${p.dailyCalls} 次/天的提问不买卡、改走云端 API 按 Token 付费，一个月花多少钱？第 2 步立刻出账！`,
+            deepDive: `<p>试着把「模型大小」从 <code>32B</code> 改成 <code>72B</code>，或者把「峰值并发人数」拉到 <code>100</code>，亲眼看 GPU 卡数如何立刻翻倍——这就是为什么方案选型别盲目上最大模型！</p>`,
+            formula: "总显存 ≈ (权重显存 + 峰值并发 × 单路KV Cache) × 1.2",
+          },
+          {
+            title: "第 2 步：算清云端 API 月度 Token 费用账本",
+            bridge: `每天 ${p.dailyCalls} 次提问 × 30 天 × 每次 ${p.tokPerCall} Token，按行业常见综合均价 4 元/百万 Token 测算。`,
+            intuition: "千万别凭感觉觉得“调 API 很贵”——算完真实账本你常常会惊讶：中小调用量下，一年 Token 费连一张高端 GPU 卡的零头都不到！",
+            html: `
+              <div class="calc-line">月消耗总量 = ${numCell(r1(monthlyM) + " 百万 Token/月", "hl-blue")}</div>
+              <div class="calc-line">预估云端月费 ≈ ${numCell(fmt(monthlyCost) + " 元/月", "hl-green")}（全年约 ${numCell(r2(yearlyCloudCostW) + " 万元/年", "hl-purple")}）</div>
+              <div class="calc-note">若再配合 OneAPI 分流 + Prompt Caching 前缀缓存，还能再砍掉 30%~60%！</div>
+            `,
+            handoff: "两笔账算清了！第 3 步把私有化 vs 云端摆在一起对比，并核对完整项目报价的 4 块构成！",
+            deepDive: `<p>注意区分运营商内部考核口径：<strong>Token 日均调用量是业务量指标，不等于直接收入金额</strong>，报价时要把平台、集成、运维服务打包进去！</p>`,
+            formula: "月费 = (日均次数 × 30 × 单次Token / 10⁶) × 百万Token单价",
+          },
+          {
+            title: "第 3 步：路线经济账对比 + 报价四宫格检查",
+            bridge: `对比：私有化起步硬件量级约 ${estPrivHardwareW} 万元 vs 云端 API 全年约 ${r2(yearlyCloudCostW)} 万元。`,
+            intuition: "如果客户涉密强制私有化，卡钱必须硬算进预算；如果允许混合部署，前期用云端/租卡验证价值能省下大笔沉没成本！",
+            html: `
+              <div class="calc-line">完整报价 4 块（缺一必亏）：${numCell("① 算力/Token", "hl-blue")} ${numCell("② 软件平台", "hl-purple")} ${numCell("③ 数据清洗与集成实施", "hl-amber")} ${numCell("④ 持续运维调优", "hl-green")}</div>
+              <div class="calc-note"><strong>防亏铁律</strong>：一定在报价单写清「交付边界与除外责任」（如老旧业务系统原厂接口改造费另计、不含无限期免费定制）。</div>
+            `,
+            handoff: "账本算明白了！第四阶段最后一节看「异议应对 + 与交付团队会签五要点 + 商机转化闭环」！",
+            deepDive: `<p>很多传统集成项目报价只报硬件+软件，到了 AI 项目里，<strong>③ 数据清洗与 RAG 评估调优</strong>往往占去一半人工成本，报价表里必须单列！</p>`,
+            formula: "项目总价 = 算力资源 + 软件许可 + 数据治理与实施集成 + 年度持续运维",
+          },
+        ];
+      },
+      quiz: {
+        question: "在给客户做 AI 项目报价时，为什么最容易漏算且最容易导致交付团队亏本的那一项是「数据清洗调优与持续运维」？",
+        options: [
+          "因为客户原始文档往往脏乱且需反复评估调优，上线后知识更新与坏例修正也需要持续人力投入，不是一锤子买卖",
+          "因为大模型不需要任何数据清洗，只是为了多收费",
+          "因为买了 GPU 卡之后就永远不需要维护知识库了",
+        ],
+        correct: 0,
+        explain: "完全精准！AI 是需要持续喂养和调优的活系统，把数据治理实施费和年度运维迭代费提前算进报价单，项目才能健康盈利！",
+      },
+    },
+
+    // 21. 异议应对、与交付会签及商机转化闭环
+    ai_system_eval: {
+      subtitle: "立项前「交付会签五要点」风险雷达：提前拦截带病签单，跑通商机→POC→正式项目闭环",
+      inputs: [
+        { key: "dataReady", label: "数据就绪(1-5)", value: 4, step: 1, min: 1, max: 5 },
+        { key: "apiOpen", label: "接口开放(1-5)", value: 3, step: 1, min: 1, max: 5 },
+        { key: "gpuReady", label: "算力环境(1-5)", value: 4, step: 1, min: 1, max: 5 },
+        { key: "acceptClear", label: "验收清晰(1-5)", value: 3, step: 1, min: 1, max: 5 },
+      ],
+      build(p) {
+        const minScore = Math.min(p.dataReady, p.apiOpen, p.gpuReady, p.acceptClear);
+        const avgPct = Math.round(((p.dataReady + p.apiOpen + p.gpuReady + p.acceptClear) / 20) * 100);
+        const bottleneck =
+          minScore === p.dataReady
+            ? "数据就绪度最低 → 必须让客户签字承诺数据提供日期"
+            : minScore === p.apiOpen
+            ? "老旧系统接口开放度最低 → 严防对接扯皮，先做独立知识库或书面约定接口费"
+            : minScore === p.gpuReady
+            ? "算力/内网环境最低 → 提前确认离线镜像与机房电源制冷"
+            : "验收口径不清晰 → 签单前必须敲定 POC 测试集与量化达标线";
+        return [
+          {
+            title: "第 1 步：交付会签健康度体检（识别木桶最短板）",
+            bridge: "正式签合同前，业务统筹必须拉着交付团队把「数据、集成、算力、验收」四关逐一打分会签。",
+            intuition: "项目交付像木桶装水，决定会不会翻车的不是最高分那项，而是最低分那块短板！",
+            html: `
+              ${barItem("立项前综合就绪度", avgPct, `${avgPct}%`, minScore <= 2 ? "bar-red" : "bar-blue")}
+              <div class="calc-line">当前最大短板预警：${numCell(bottleneck, minScore <= 2 ? "hl-red" : "hl-amber")}</div>
+            `,
+            handoff: "把最大短板锁定后，第 2 步把它放进标准的「商机转化四步闭环」里有序推进！",
+            deepDive: `<p>统筹管理者最核心的价值就是<strong>“把前方商机冲动和后方交付底线拉齐在同一张会签表上”</strong>，绝不搞“前方乱承诺、后方擦屁股”。</p>`,
+            formula: "交付健康度 = min(数据, 接口集成, 算力环境, 验收清晰度)",
+          },
+          {
+            title: "第 2 步：商机转化四步闭环（从线索到正式收入）",
+            bridge: "记住 FDE 方案班强调的铁律：培训、演示、竞赛都是手段，最终必须服务于商机转化与收入增长！",
+            intuition: "每一步都有明确的出口交付物，没拿到上一步的签字/结论，绝不盲目投入大兵团开发！",
+            html: `
+              <div class="calc-line">${numCell("① 商机登记", "hl-blue")} 填场景四问卡 → ${numCell("② 可行性会签", "hl-purple")} 锁数据/接口/算力底线</div>
+              <div class="calc-line">→ ${numCell("③ 2~4周 POC 立项", "hl-amber")} 真实样本跑出量化指标 → ${numCell("④ 正式项目签约复制", "hl-green")}</div>
+            `,
+            handoff: "最后第 3 步，背熟面对客户最爱问的“为什么不用大厂现成产品”的高情商应答框架！",
+            deepDive: `<p>POC 成功后，立刻整理「一页纸给分管领导看价值 + 完整版给评审看架构与边界」，推动客户内部正式立项并树立全省标杆案例！</p>`,
+            formula: "商机转化率 = 精准选场景 × 严格交付会签 × 短周期POC快赢",
+          },
+          {
+            title: "第 3 步：高频异议应对（打赢与大厂的差异化竞争）",
+            bridge: "客户问：“某大厂也有现成 AI 平台，为什么选我们运营商？”",
+            intuition: "绝不和大厂拼“谁家通用大模型跑分高 1 分”，而是把战场拉回运营商的绝对主场：专网安全 + 私有部署 + 业务集成 + 属地驻场服务！",
+            html: `
+              <div class="calc-line">大厂优势：通用模型强；<strong>短板</strong>：公网数据难合规、不啃客户老旧系统脏活累活</div>
+              <div class="calc-line">我方护城河：${numCell("5G安全专网 + 内网私有化 + 大数据治理 + 属地贴身交付", "hl-green")}</div>
+            `,
+            handoff: "前四阶段理论与商业闭环已全部打通！最后一站进入第五阶段，把所有能力融合成你的双线终极实战蓝图！",
+            deepDive: `<p>遇到客户压价时，记住<strong>“降配不白送”</strong>：预算砍一半，就对应缩减场景数、缩小并发规模或改混合部署，绝不维持满配承诺却白白腰斩价格！</p>`,
+            formula: "差异化胜率 = 安全合规网络底座 + 行业深集成 + 可复制属地服务",
+          },
+        ];
+      },
+      quiz: {
+        question: "在政企 AI 项目正式签约前，组织业务方与交付团队做技术可行性会签时，以下哪组是最核心的「会签五要点」？",
+        options: [
+          "数据现状与权限、存量系统集成接口、算力与内网环境、工期里程碑、风险与除外责任",
+          "只看模型参数量够不够大，其他等签完合同再慢慢想办法",
+          "只讨论 PPT 做得好不好看、字体大不大",
+        ],
+        correct: 0,
+        explain: "完全精准！把数据、集成、算力、工期、风险五件事在签单前白纸黑字会签清楚，就能避开 90% 的交付大坑！",
+      },
+    },
+
+    // 22. 个人 AI 知识系统与「5G专网+数智安」融合实战
+    obsidian_ai_os: {
+      subtitle: "双线收官实战：算清「个人 AI 提效年度时间账」+ 拼出「5G 专网 + AI/大数据」融合产品包",
+      inputs: [
+        { key: "weeklyHrs", label: "每周重复文字/查数(时)", value: 8, step: 1, min: 1, max: 25 },
+        { key: "savePct", label: "AI提效比例(%)", value: 60, step: 10, min: 20, max: 85 },
+        { key: "industry", label: "行业(1政务医保/2工业)", value: 1, step: 1, min: 1, max: 2 },
+      ],
+      build(p) {
+        const savedWeek = r1((p.weeklyHrs * p.savePct) / 100);
+        const savedYearHrs = Math.round(savedWeek * 48);
+        const savedWorkDays = r1(savedYearHrs / 8);
+        const isGov = p.industry === 1;
+        return [
+          {
+            title: "第 1 步：主线一（对内）——算清个人 AI 知识系统的年度提效账",
+            bridge: `你每周花在整理纪要、核对经营口径、写周报/月报/汇报上的时间约 ${p.weeklyHrs} 小时，用好知识库+规则模板+Vibe Coding 可提效 ${p.savePct}%。`,
+            intuition: "不要小看每周省下的几小时——一年攒下来相当于凭空多出整整 1 个多月的深度战略思考与业务创新时间！",
+            html: `
+              <div class="calc-line">每周释放时间 = ${p.weeklyHrs} × ${p.savePct}% = ${numCell(savedWeek + " 小时/周", "hl-blue")}</div>
+              <div class="calc-line">全年累计释放 = ${numCell(savedYearHrs + " 小时/年", "hl-green")}（折合整整 ${numCell(savedWorkDays + " 个工作日", "hl-purple")}！）</div>
+              <div class="calc-note">核心铁律：<strong>Obsidian 管唯一知识与口径规则 + 实时台账源管待办 + Vibe Coding 造高频小工具</strong>。</div>
+            `,
+            handoff: "省回来的时间用来做什么？第 2 步直接投入主线二——打造你的「5G 专网 + 数智安」差异化融合产品思路！",
+            deepDive: `<p>你已经亲手跑通了 <code>MySecondBrain</code> 口径体系和本套互动教程工作台，这证明零代码产品经理完全可以驾驭个人 AI 操作系统！</p>`,
+            formula: "年度省时(天) = 每周重复耗时 × 提效比例 × 48周 ÷ 8小时",
+          },
+          {
+            title: "第 2 步：主线二（对外）——「5G 专网 + AI/大数据」融合产品拼装",
+            bridge: `当前选择行业场景：${isGov ? "1 · 政务 / 警务 / 医保" : "2 · 5G+工业互联网"}（可改上方“行业”为 1 或 2 实时切换）。`,
+            intuition: "把你最擅长的 5G 专网（安全合规承载通道）当作底座，叠加内网私有化模型、大数据清洗与行业 RAG/Agent，形成大厂抢不走的融合方案！",
+            html: isGov
+              ? `
+                <div class="calc-line"><strong>承载底座</strong>：${numCell("5G 政务/警务/医保行业专网", "hl-blue")}（移动终端数据安全隔离不出内网）</div>
+                <div class="calc-line"><strong>数据与模型</strong>：${numCell("内网私有化轻量模型(7B~32B) + 权限隔离 RAG", "hl-purple")}（防越权、强溯源）</div>
+                <div class="calc-line"><strong>高价值场景</strong>：移动外勤政策/案卷秒查、医保核查辅助问答、公文材料智能生成</div>
+              `
+              : `
+                <div class="calc-line"><strong>承载底座</strong>：${numCell("5G 工业专网 + 边缘 UPF/算力节点", "hl-blue")}（车间设备低时延安全回传）</div>
+                <div class="calc-line"><strong>数据与模型</strong>：${numCell("工业大数据治理 + 设备维修手册混合检索 RAG", "hl-purple")}</div>
+                <div class="calc-line"><strong>高价值场景</strong>：一线巡检扫码排障助手、设备异常告警归因与工单生成（带人工复核）</div>
+              `,
+            handoff: "蓝图拼好了！最后第 3 步收下一份从明天就能开始的「30 天双线落地行动清单」！",
+            deepDive: `<p>注意保持经营口径清晰：<strong>5G 专网与数智安（AI/大数据/网信安全）收入分别核算不混记</strong>，但在客户拓展和解决方案打包上深度协同、互相借力！</p>`,
+            formula: "运营商护城河 = 5G 行业专网 + 大数据治理 + 私有化/混合 AI + 属地运维",
+          },
+          {
+            title: "第 3 步：立刻可执行的「30 天双线进阶行动表」",
+            bridge: "把五阶段学到的所有武器，拆成未来 4 周看得见成果的微小实战动作。",
+            intuition: "最好的学习永远是“用真问题练手”，每周产出 1 个能直接用在工作里的实物！",
+            html: `
+              <div class="calc-line">${numCell("第 1 周", "hl-blue")} 刷完本工作台第一阶段剩余 4 节 + 吃透第二阶段 RAG 与数据治理</div>
+              <div class="calc-line">${numCell("第 2 周", "hl-purple")} 挑 1 个真实业务痛点，用 Vibe Coding 做出 1 个团队可用的评估/速算小工具</div>
+              <div class="calc-line">${numCell("第 3~4 周", "hl-green")} 用「四问卡+会签五要点+成本账本」复盘 1 个真实 AI 商机，沉淀成可复制打法！</div>
+            `,
+            handoff: "🎉 恭喜完成全部五阶段 22 节系统教程！随时欢迎把你在真实业务中遇到的新问题告诉我，我们一起持续升级这座知识工作台！",
+            deepDive: `<p>记住：你已经不再是“听别人讲 AI 概念的旁观者”，而是兼具<strong>底层原理直觉 + 5G 专网行业经验 + 实战工具构建力</strong>的复合型 AI 时代产品管理者！</p>`,
+            formula: "持续复利 = 实战发现真问题 → 沉淀到知识库与工具 → 团队规模化复制",
+          },
+        ];
+      },
+      quiz: {
+        question: "作为兼具 5G 专网与数智安（AI/大数据/安全）统筹视角的产品管理者，以下哪项最能形成区别于纯互联网大厂的长期差异化竞争力？",
+        options: [
+          "把 5G 专网安全隔离承载、内网私有化/混合 AI 部署、大数据清洗治理与行业场景交付结合起来，沉淀可复制的产品化打法",
+          "放弃网络与行业积累，去和大厂比拼谁家从零预训练的通用大模型参数更多",
+          "把所有精力都花在自己手写 Linux 运维脚本和排 Docker 故障上",
+        ],
+        correct: 0,
+        explain: "🏆 圆满通关全部五阶段！扬长避短，把网络/行业/统筹优势与 AI 底层直觉、RAG 数据治理、Vibe Coding 结合起来，就是最稳固的护城河！",
+      },
+    },
+  });
+})();
+
   </script>
   <script>
 // AI 底层原理 · 单机精讲教程 v3 - 前端主控制器
@@ -4779,7 +6181,7 @@ const state = {
   progress: null,
   activeTopicId: null,
   selectedBlock: "res1",
-  collapsedStages: new Set(["stage_2", "stage_3", "stage_4", "stage_5"]),
+  collapsedStages: new Set(),
   sidebarCollapsed: window.innerWidth < 1260,
   demoStepByTopic: {},
   demoInputsByTopic: {},
@@ -4970,6 +6372,9 @@ function renderPanoramaMap(activeTopicId) {
     statusMap[item.topic.id] = item.topic.status;
   }
 
+  const { stage } = getTopicById(activeTopicId);
+  const isEnterpriseStage = stage && stage.id !== "stage_1";
+
   function nodeBtn(id, shortLabel, subLabel = "") {
     const isActive = id === activeTopicId;
     const isMastered = statusMap[id] === "mastered";
@@ -4980,6 +6385,75 @@ function renderPanoramaMap(activeTopicId) {
         <span class="pano-label">${shortLabel}</span>
         ${subLabel ? `<span class="pano-sub">${subLabel}</span>` : ""}
       </button>
+    `;
+  }
+
+  if (isEnterpriseStage) {
+    return `
+      <div class="pano-wrap ${state.animPaused ? "anim-paused" : ""}" id="pano-wrap">
+        <div class="pano-topbar">
+          <span class="pano-caption">🏢 企业 AI 落地与商业闭环总览图（二～五阶段 · 点击任意站直达）</span>
+          <button class="mini-btn" id="btn-toggle-pano-anim">${state.animPaused ? "▶ 播放数据流" : "⏸ 暂停动画"}</button>
+        </div>
+
+        <div class="pano-pipeline">
+          <!-- 第 1 站：全栈架构与网络部署 + API -->
+          <div class="pano-row">
+            <div class="pano-io-pill">📡 业务与专网</div>
+            <div class="pano-pipe-h"><span class="pano-pulse-h"></span></div>
+            <div class="pano-zone pano-zone-in pano-flex-1">
+              <div class="pano-zone-title">第二阶段 · 全栈架构、API 与 RAG 数据治理</div>
+              <div class="pano-zone-nodes">
+                ${nodeBtn("ai_stack_and_deploy", "13. 五层与部署")}
+                ${nodeBtn("llm_api_basics", "14. API与路由")}
+                ${nodeBtn("rag_embedding", "15. RAG建库")}
+                ${nodeBtn("rag_eval_data_gov", "16. 调优与大数据")}
+              </div>
+            </div>
+          </div>
+
+          <div class="pano-pipe-v-wrap"><div class="pano-pipe-v"><span class="pano-pulse-v delay-1"></span></div></div>
+
+          <!-- 第 2 站：应用造工具与方案管控 -->
+          <div class="pano-zone pano-zone-core">
+            <div class="pano-core-head">
+              <span class="pano-loop-badge">⚡ 提效造工具 × 防翻车商业闭环</span>
+            </div>
+            <div class="pano-core-grid">
+              <div class="pano-half pano-flex-1">
+                <div class="pano-half-label">第三阶段 · 动手提效与智能体</div>
+                <div class="pano-zone-nodes">
+                  ${nodeBtn("vibe_coding_workflow", "17. Vibe Coding")}
+                  ${nodeBtn("tool_calling", "18. Agent与低代码")}
+                </div>
+              </div>
+              <div class="pano-pipe-h pano-pipe-sm"><span class="pano-pulse-h delay-2"></span></div>
+              <div class="pano-half pano-flex-2">
+                <div class="pano-half-label">第四阶段 · FDE 方案评估、报价与交付管控</div>
+                <div class="pano-zone-nodes">
+                  ${nodeBtn("ai_scene_and_boundary", "19. 场景与三级承诺")}
+                  ${nodeBtn("ai_cost_and_pricing", "20. GPU与Token报价")}
+                  ${nodeBtn("ai_system_eval", "21. 异议与交付会签")}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pano-pipe-v-wrap"><div class="pano-pipe-v"><span class="pano-pulse-v delay-2"></span></div></div>
+
+          <!-- 第 3 站：双线终极实战 -->
+          <div class="pano-row">
+            <div class="pano-zone pano-zone-out pano-flex-1">
+              <div class="pano-zone-title">第五阶段 · 双线终极融合实战</div>
+              <div class="pano-zone-nodes">
+                ${nodeBtn("obsidian_ai_os", "22. 个人AI提效系统 + 「5G专网+数智安」产品融合")}
+              </div>
+            </div>
+            <div class="pano-pipe-h"><span class="pano-pulse-h delay-3"></span></div>
+            <div class="pano-io-pill pano-io-out">🏆 效率与收入增长</div>
+          </div>
+        </div>
+      </div>
     `;
   }
 
