@@ -2605,6 +2605,30 @@ window.__DEFAULT_PROGRESS__ = {"profile": {"learner_goal": "从底层原理出�
     });
   }
 
+  function mergeWithLatestCatalog(saved) {
+    var latest = deepClone(window.__DEFAULT_PROGRESS__);
+    var statusById = {};
+    var summaryById = {};
+    (saved.stages || []).forEach(function (st) {
+      (st.topics || []).forEach(function (t) {
+        statusById[t.id] = t.status;
+        if (t.summary) summaryById[t.id] = t.summary;
+      });
+    });
+    var validIds = {};
+    latest.stages.forEach(function (st) {
+      st.topics.forEach(function (t) {
+        validIds[t.id] = true;
+        if (statusById[t.id]) t.status = statusById[t.id];
+      });
+    });
+    if (saved.profile && saved.profile.current_topic_id && validIds[saved.profile.current_topic_id]) {
+      latest.profile.current_topic_id = saved.profile.current_topic_id;
+    }
+    refreshStages(latest);
+    return latest;
+  }
+
   function readLocalProgress() {
     if (memoryProgress) return deepClone(memoryProgress);
     try {
@@ -2612,8 +2636,8 @@ window.__DEFAULT_PROGRESS__ = {"profile": {"learner_goal": "从底层原理出�
       if (saved) {
         var parsed = JSON.parse(saved);
         if (parsed && parsed.stages && parsed.profile) {
-          memoryProgress = parsed;
-          return deepClone(parsed);
+          memoryProgress = mergeWithLatestCatalog(parsed);
+          return deepClone(memoryProgress);
         }
       }
     } catch (_e) {
